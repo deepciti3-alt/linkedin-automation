@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Automation: Free AI LinkedIn Post Generator & Auto Scheduler (Open Source)</title>
+<meta name="description" content="Free open-source LinkedIn automation tool. An AI LinkedIn ghostwriter that learns your profile and past posts, writes a week of posts in your voice, makes poster images and carousels, and auto-publishes via the official LinkedIn API. One-click setup, no coding.">
+<meta name="keywords" content="LinkedIn automation, LinkedIn post generator, AI LinkedIn post writer, LinkedIn post scheduler, LinkedIn auto poster, LinkedIn ghostwriter, LinkedIn content calendar, LinkedIn carousel maker, free LinkedIn tool, open source">
+<link rel="canonical" href="https://deepciti3-alt.github.io/linkedin-automation/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A66C2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LinkedIn Automation: Free AI LinkedIn Post Generator & Scheduler">
+<meta property="og:description" content="AI writes your LinkedIn posts in your own voice, designs images and carousels, and publishes them on time. Free, open source, one-click setup.">
+<meta property="og:url" content="https://deepciti3-alt.github.io/linkedin-automation/">
+<meta property="og:image" content="https://deepciti3-alt.github.io/linkedin-automation/assets/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LinkedIn Automation: Free AI LinkedIn Post Generator & Scheduler">
+<meta name="twitter:description" content="AI LinkedIn posts in your own voice, auto-published. Free and open source.">
+<meta name="twitter:image" content="https://deepciti3-alt.github.io/linkedin-automation/assets/banner.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LinkedIn Automation",
+  "alternateName": "LinkedIn Ghostwriter",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "Free open-source AI LinkedIn post generator and auto scheduler that learns your profile and past posts and publishes through the official LinkedIn API.",
+  "url": "https://deepciti3-alt.github.io/linkedin-automation/",
+  "downloadUrl": "https://github.com/deepciti3-alt/linkedin-automation/archive/refs/heads/main.zip",
+  "codeRepository": "https://github.com/deepciti3-alt/linkedin-automation",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this LinkedIn automation tool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under the MIT license and runs on your own computer. With a free Google Gemini key it costs nothing to run."}},
+    {"@type": "Question", "name": "Is it safe for my LinkedIn account?", "acceptedAnswer": {"@type": "Answer", "text": "It only uses the official LinkedIn API (Share on LinkedIn) with a developer app you own. It does not scrape LinkedIn or automate the website, likes, comments or connections."}},
+    {"@type": "Question", "name": "How does it write in my voice?", "acceptedAnswer": {"@type": "Answer", "text": "During setup you import your LinkedIn data export or paste a few past posts. The AI builds a personal voice guide and uses only your real stories, then keeps learning from your edits."}},
+    {"@type": "Question", "name": "Do I need to know coding?", "acceptedAnswer": {"@type": "Answer", "text": "No. On Windows you double-click setup.bat and follow five simple setup screens in your browser."}}
+  ]
+}
+</script>
+<style>
+:root{--bg:#F6F9FC;--ink:#13202E;--muted:#55677A;--card:#FFFFFF;--line:#E2E8F0;--brand:#0A66C2;--brand-2:#083E7A;--ok:#1FA971}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1320;--ink:#E8EEF5;--muted:#9AABBD;--card:#121D2C;--line:#22314A;--brand:#4DA3F5;--brand-2:#7FBDF8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:20px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:18px}
+.hero{padding:24px 0 40px}
+.hero img{width:100%;height:auto;border-radius:20px;display:block;box-shadow:0 20px 50px rgba(8,62,122,.25)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:32px 0 12px;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:760px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.ghost{border:2px solid var(--line);color:var(--ink)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+ol.steps{padding-left:22px}
+ol.steps li{margin:8px 0}
+code{background:var(--card);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.92em}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./">LinkedIn Automation</a>
+  <a href="https://github.com/deepciti3-alt/linkedin-automation">GitHub ↗</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <img src="assets/banner.png" width="1280" height="640" alt="LinkedIn Automation: AI LinkedIn post generator that writes in your own voice and auto-publishes">
+    <h1>Free AI LinkedIn Post Generator &amp; Auto Scheduler</h1>
+    <p class="lead">An open-source AI LinkedIn ghostwriter that learns your profile and past posts, writes a week of posts in <strong>your</strong> voice, designs poster images and PDF carousels, and auto-publishes them on time through the official LinkedIn API. One-click setup, no coding.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/deepciti3-alt/linkedin-automation/archive/refs/heads/main.zip">Download free (ZIP)</a>
+      <a class="btn ghost" href="https://github.com/deepciti3-alt/linkedin-automation/blob/main/docs/SETUP_GUIDE.md">Setup guide</a>
+      <a class="btn ghost" href="https://github.com/deepciti3-alt/linkedin-automation">⭐ Star on GitHub</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Everything a LinkedIn creator needs, on autopilot</h2>
+    <div class="grid">
+      <div class="card"><h3>Writes in your voice</h3><p>Imports your LinkedIn data export or past posts and builds a personal voice guide. Real stories only, never invented.</p></div>
+      <div class="card"><h3>Weekly content calendar</h3><p>Researches this week's trends in your niche and plans 5 posts: opinions, stories, guides and news with your take.</p></div>
+      <div class="card"><h3>Strict AI editor</h3><p>Every post is scored on hook, value, voice and length, and AI-sounding words are removed before you see it.</p></div>
+      <div class="card"><h3>Images &amp; carousels</h3><p>Viral-style 3D cartoon poster images and designed PDF carousels (LinkedIn document posts).</p></div>
+      <div class="card"><h3>Auto-publish safely</h3><p>Official LinkedIn API, your chosen times, catch-up if your PC was asleep, approve-first mode.</p></div>
+      <div class="card"><h3>Private &amp; free</h3><p>Runs on your computer. Free with a Google Gemini key, or use Claude Code. MIT licensed.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Set up in 5 minutes</h2>
+    <ol class="steps">
+      <li><strong>Download</strong> the ZIP and extract it.</li>
+      <li><strong>Double-click <code>setup.bat</code></strong> (Windows). Mac/Linux: <code>bash setup.sh</code>. It installs everything, even Python.</li>
+      <li><strong>Connect your AI</strong>: paste a free Gemini key (or it finds Claude Code).</li>
+      <li><strong>Connect LinkedIn</strong>: a guided, click-by-click form, then press Allow.</li>
+      <li><strong>Teach it your style</strong>: upload your LinkedIn data ZIP or paste a few posts.</li>
+      <li><strong>Pick your days and times</strong> and click “Write my first week now”.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is this LinkedIn automation tool free?</summary><p>Yes. It is open source (MIT) and runs on your own computer. With a free Google Gemini key it costs nothing to run.</p></details>
+    <details><summary>Is it safe for my LinkedIn account?</summary><p>It only uses the official LinkedIn API with a developer app you own. No scraping, no browser bots, no auto-likes, comments or connection requests.</p></details>
+    <details><summary>How does it write in my voice?</summary><p>It studies your LinkedIn data export or pasted posts, saves a voice guide and your real stories on your computer, and learns from every edit you make.</p></details>
+    <details><summary>Do I need to know coding?</summary><p>No. Double-click <code>setup.bat</code> and follow five simple screens.</p></details>
+    <p><a href="https://github.com/deepciti3-alt/linkedin-automation/blob/main/docs/FAQ.md">All questions →</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">LinkedIn Automation is an independent open-source project and is not affiliated with or endorsed by LinkedIn Corporation. · <a href="https://github.com/deepciti3-alt/linkedin-automation/blob/main/LICENSE">MIT License</a></div></footer>
+</body>
+</html>

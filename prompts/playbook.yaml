@@ -1,0 +1,83 @@
+# Post formats and hook styles the bot rotates through.
+# Pillars (topics) live in config.yaml. Add or edit freely - keep the same keys.
+
+formats:
+  how_to:
+    name: "How-to in steps"
+    description: "A specific result + 3-5 short numbered steps anyone can follow today. Each step one line, concrete (tool names, settings, exact actions)."
+  listicle:
+    name: "Tight list"
+    description: "One clear promise in the hook, then 4-6 punchy points. Each point = a bold-free short line with a specific detail, not generic advice."
+  before_after:
+    name: "Old way vs new way"
+    description: "Contrast how something used to be done vs how it can be done now. Show the time/effort difference concretely. End with what to try first."
+  contrarian_take:
+    name: "Contrarian take"
+    description: "Challenge a popular belief in the niche. State the take, give 2-3 reasons, add the nuance (when the popular view IS right). Confident, not arrogant."
+  news_breakdown:
+    name: "News, decoded"
+    description: "Something that happened this week: what happened (1-2 lines), why it matters (2-3 lines), what a normal professional should do about it (1-2 lines)."
+  explainer:
+    name: "Explained like you're busy"
+    description: "Take one trending technical term. Define it in one plain sentence, give an everyday analogy (local context welcome), one real use case, one common misconception."
+  myth_vs_fact:
+    name: "Myth vs fact"
+    description: "3 common myths in the niche, each busted in one or two lines with the reality. Clean, scannable."
+  quote_twist:
+    name: "Quote with a modern twist"
+    description: "A real, correctly attributed quote (or well-known proverb). Then reinterpret it for today's AI-era work life with one concrete example. Never fake attributions."
+  observation:
+    name: "Sharp observation"
+    description: "A short, relatable observation about work, learning or tech habits that makes people nod. Lightly witty. Ends with a question that invites people to share their own version."
+
+  humor_dialogue:
+    name: "Funny dialogue"
+    description: "A short exchange that lands a joke (Manager / Me / ChatGPT / Client / Mom). 4-8 short lines, the punchline last, then 1-2 lines of genuine insight. Example shape: 'Client: Can you make the website pop? / Me: ...'"
+  expectation_vs_reality:
+    name: "Expectation vs reality"
+    description: "What people think a piece of tech does vs what actually happens. 2-4 contrasting pairs, the funniest last, then one useful takeaway."
+  sarcastic_list:
+    name: "Sarcastic list"
+    description: "A deadpan list ('5 signs you've been using AI too much', 'How to look busy in 2026'). Each point a short, specific, relatable jab. End with a real lesson hiding in the joke."
+
+  short_punch:
+    name: "4-line punch"
+    description: "The whole post is 4-8 short lines: a sharp opinion, one scene that proves it, the quotable line, the easy question. No list, no setup paragraph."
+  client_story:
+    name: "Real client story"
+    description: "ONLY from the owner's real experiences. Situation (who, the pain, a number) -> what we noticed -> what changed (hours, money) -> one-line lesson -> easy question. Client stays anonymous."
+  mistake_story:
+    name: "My mistake"
+    description: "ONLY from the owner's real experiences. Something the author got wrong in their work or business, what it cost, what they do now. Honest, a bit self-deprecating, no humblebrag."
+  scene_satire:
+    name: "Relatable work scene"
+    description: "Paint one scene everyone in the author's audience knows (the report that stops when one person is on leave, 'sure, will do by EOD', the 47-message group chat for one small decision), let it play out in 4-8 lines, then the real point."
+
+hook_types:
+  money_pain:
+    name: "Money / hours pain"
+    description: "Lead with what a problem really costs, in money or hours, from research or the author's real stories. Example shape: 'A company paying a full salary every month for one copy-paste job.'"
+  bold_claim:
+    name: "Bold claim"
+    description: "A short, confident statement that makes the reader think 'wait, really?'. Example shape: 'Most websites don't need a redesign. They need a rewrite.'"
+  number:
+    name: "Specific number"
+    description: "Lead with a concrete number (steps, tools, minutes, or a real stat you verified in research). Example shape: '3 automations that pay for themselves in the first week.' Never a made-up personal result."
+  question:
+    name: "Sharp question"
+    description: "A question the target reader genuinely can't answer instantly. Not 'Are you struggling with X?' - make it specific and slightly uncomfortable."
+  contrarian:
+    name: "Contrarian opener"
+    description: "Go against the crowd in the first line. Example shape: 'Unpopular opinion: you don't need to learn prompt engineering.'"
+  curiosity_gap:
+    name: "Curiosity gap"
+    description: "Reveal a result but hold back the how, so the reader clicks '...see more'. Example shape: 'This 2-line instruction made my AI outputs 10x less generic.'"
+  relatable_pain:
+    name: "Relatable pain"
+    description: "Name a frustration the reader feels every week, in their words. Example shape: 'You open ChatGPT, paste the task, and get a beautifully useless answer.'"
+  punchline_first:
+    name: "Joke first"
+    description: "Open with the funniest line so the reader smiles before '...see more'. Example shape: 'ChatGPT wrote my resignation letter. It was so good my manager gave me a raise.'"
+  news_flash:
+    name: "News flash"
+    description: "Lead with the fresh development itself, framed by its consequence. Example shape: 'Google just changed how small businesses show up in search. Quietly.'"

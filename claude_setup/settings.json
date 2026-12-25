@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(python main.py status)",
+      "Bash(python main.py doctor)",
+      "Bash(python main.py history *)",
+      "Bash(python main.py show *)",
+      "Bash(python main.py save-draft *)",
+      "Bash(python main.py stats *)",
+      "Bash(python main.py learn)",
+      "Bash(python main.py week)",
+      "Edit(posts/drafts/**)",
+      "Write(posts/drafts/**)"
+    ],
+    "ask": [
+      "Bash(python main.py publish *)",
+      "Bash(python main.py post-now *)",
+      "Bash(python main.py approve *)",
+      "Bash(python main.py reject *)",
+      "Edit(config.yaml)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./data/linkedin_token.json)",
+      "Read(./linkedin_token*)",
+      "Read(./token.json)"
+    ]
+  }
+}

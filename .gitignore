@@ -1,0 +1,28 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+data/linkedin_token.json
+linkedin_token*
+token.json
+*.pem
+*.key
+
+# --- your personal data (created on your PC by the app) ---
+data/
+logs/
+posts/
+memory/*
+!memory/past_posts/
+memory/past_posts/*
+!memory/past_posts/README.txt
+!memory/*.example.md
+scripts/install_task.ps1
+.claude/
+
+# --- python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

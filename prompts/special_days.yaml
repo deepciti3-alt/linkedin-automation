@@ -1,0 +1,28 @@
+# Festival / special-day posts. On these dates the weekly batch writes ONE light festival post
+# (greeting + a fun AI/tech/business angle + a 3D cartoon image) that goes out in the morning (week.festival_time).
+# The starter list below = global days + Indian festivals (2027). Not in India? Delete the lines you don't celebrate
+# and add your own country's days. Dates were checked against officeholidays.com and calendarlabs.com.
+# Lunar festivals can shift by a day: check `verified: false` ones a week before.
+# Add or remove lines freely (format: date YYYY-MM-DD, name, kind festival|national|global).
+days:
+  - {date: "2026-12-25", name: "Christmas", kind: festival, verified: true}
+  - {date: "2027-01-01", name: "New Year", kind: global, verified: true}
+  - {date: "2027-01-13", name: "Lohri", kind: festival, verified: true}
+  - {date: "2027-01-14", name: "Makar Sankranti and Pongal", kind: festival, verified: true}
+  - {date: "2027-01-26", name: "Republic Day", kind: national, verified: true}
+  - {date: "2027-03-10", name: "Eid al-Fitr", kind: festival, verified: false}
+  - {date: "2027-03-23", name: "Holi", kind: festival, verified: true}
+  - {date: "2027-04-14", name: "Baisakhi", kind: festival, verified: true}
+  - {date: "2027-04-15", name: "Ram Navami", kind: festival, verified: true}
+  - {date: "2027-05-17", name: "Eid al-Adha (Bakrid)", kind: festival, verified: false}
+  - {date: "2027-08-15", name: "Independence Day", kind: national, verified: true}
+  - {date: "2027-08-17", name: "Raksha Bandhan", kind: festival, verified: true}
+  - {date: "2027-08-25", name: "Janmashtami", kind: festival, verified: true}
+  - {date: "2027-09-04", name: "Ganesh Chaturthi", kind: festival, verified: true}
+  - {date: "2027-10-02", name: "Gandhi Jayanti", kind: national, verified: true}
+  - {date: "2027-10-09", name: "Dussehra", kind: festival, verified: true}
+  - {date: "2027-10-29", name: "Diwali", kind: festival, verified: true}
+  - {date: "2027-10-31", name: "Bhai Dooj", kind: festival, verified: true}
+  - {date: "2027-11-14", name: "Guru Nanak Jayanti", kind: festival, verified: true}
+  - {date: "2027-12-25", name: "Christmas", kind: festival, verified: true}
+  - {date: "2028-01-01", name: "New Year", kind: global, verified: true}

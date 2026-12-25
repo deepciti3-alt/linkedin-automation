@@ -1,0 +1,156 @@
+# =====================================================================
+#  LinkedIn Ghostwriter - default settings
+#  Most of these can be changed from the app (Settings tab); the app saves
+#  your changes in data/settings.json, which overrides this file.
+# =====================================================================
+
+profile:
+  # Leave these blank: the setup wizard fills them from YOUR LinkedIn profile and past posts.
+  # You can edit them any time in the app (Settings -> My profile).
+  name: ""              # shown on carousel slides and post images
+  handle: ""            # e.g. "Founder, Acme Studio" (shown under your name)
+  niche: ""             # what you post about
+  audience: ""          # who you want to reach
+  about_me: ""          # 2-3 lines of context about you (never bragged about in posts)
+  language: "Simple, clear English"
+  country: ""           # optional, e.g. "India" - makes examples, money and festivals local
+
+week:
+  generate_on: "Sat 18:00"     # Claude Code researches + writes the whole next week at this time
+  max_posts_per_week: 5        # weekly cap
+  post_days: [Mon, Tue, Wed, Thu, Fri]
+  post_times:
+    Mon: "09:00"
+    Tue: "09:00"
+    Wed: "09:30"
+    Thu: "09:00"
+    Fri: "09:30"
+    Sat: "10:00"
+    Sun: "20:30"
+  time_variation_minutes: 20   # each post goes out a few minutes earlier/later than the base time (looks human)
+  festival_time: "08:30"      # special-day posts use this local time
+  max_late_minutes: 240        # PC was off at post time? still post if within this window, else skip
+  catch_up_until: "21:30"      # catch up on today's post when the laptop wakes, until this local time
+  max_posts_per_day: 1
+
+approval:
+  ask_me: true                 # new posts wait in the app for your approval
+  auto_post_if_no_reply: true  # if you neither approve nor reject, it still posts at its time
+  remind_hours_before: 3       # notification this long before an unapproved post goes live
+
+content:
+  min_chars: 500               # short punch posts (4-8 lines) are allowed now
+  max_chars: 1300              # carousel posts can use the upper end; others stay short
+  hashtags_min: 3
+  hashtags_max: 3
+  # Optional independent editor; failures never block writing.
+  # quality:
+  #   second_opinion_enabled: true
+  #   second_opinion: [gemini, codex, agy]
+  max_emojis: 2
+  allow_links: false           # links in the post body cut reach on LinkedIn
+  avoid_repeat_days: 60
+  similarity_limit: 0.42
+  media_mix: {image: 3, text: 1, carousel: 1}
+  carousels_per_week: 1
+  images_per_week: 3
+  editor_pass_score: 7.5       # the editor checklist must score at least this (1-10) or the post is rewritten
+
+  # POST TYPES - what kind of post. per_week numbers add up to max_posts_per_week (5).
+  # The weekly plan always fits them to YOUR niche, audience and voice (Settings -> My profile).
+  pillars:
+    funny:
+      enabled: true
+      per_week: 2
+      name: "Opinion + light satire"
+      description: "The main pillar. A strong, honest opinion or a light joke about how work in the author's niche really happens: the habits, the myths, the hype vs reality. One real scene the audience has lived, one quotable line, an easy A-or-B question at the end. Humour about situations, never mean, never political or religious."
+      formats: [contrarian_take, scene_satire, humor_dialogue, short_punch, expectation_vs_reality, sarcastic_list, observation]
+    story:
+      enabled: true
+      per_week: 1
+      name: "Real experience story"
+      description: "A real story from the author's own work or life (memory/my_stories.md, or the past posts imported in setup). Real numbers: hours, money, people. If no real story fits, write an opinion post on a clearly general scene instead. Never invent a client, a result or a quote."
+      formats: [client_story, mistake_story, before_after]
+    educational:
+      enabled: true
+      per_week: 1
+      name: "Saveable guide"
+      description: "An evergreen, practical guide the audience can use this week and will save for later (steps, a checklist, prompts, a template). No news dependency. Gets the weekly carousel."
+      formats: [how_to, listicle, myth_vs_fact, before_after]
+    trend:
+      enabled: true
+      per_week: 1
+      name: "This week's news + what it means"
+      description: "One a week. Fresh news, a launch or a trend in the author's niche, translated into what it changes for the audience, who should care and who shouldn't. Lead with the opinion or a scene; the news itself is one line."
+      formats: [contrarian_take, news_breakdown]
+    motivational:
+      enabled: false
+      per_week: 0
+      name: "Motivational quote"
+      description: "Off by default: quote posts usually get the weakest reach. Turn on if your audience loves them."
+      formats: [quote_twist, observation, contrarian_take]
+    festival:
+      enabled: true
+      per_week: 0
+      name: "Festival / special day"
+      description: "Only on festival and special days (prompts/special_days.yaml), written by the special-days step."
+      formats: [observation, short_punch]
+
+  # GENRES - the subject areas that rotate through the week.
+  # These are starter genres. The setup wizard replaces them with genres built from YOUR profile and past posts.
+  genres:
+    niche_insights:
+      enabled: true
+      name: "Lessons from my work"
+      description: "What the author has learned doing the work in their niche: mistakes, shortcuts, what actually moves the needle."
+    hype_vs_reality:
+      enabled: true
+      name: "Hype vs reality"
+      description: "Popular advice, tools or trends in the niche, and what really happens when you try them. Honest, specific, a little funny."
+    tools_and_ai:
+      enabled: true
+      name: "Tools & AI that save time"
+      description: "A tool, AI feature or workflow the audience can use now, with the author's opinion of who should and shouldn't bother."
+    career_growth:
+      enabled: true
+      name: "Career & growth"
+      description: "Growth, habits, hiring, clients, leadership or career moves seen from the author's side of the table."
+    trending_now:
+      enabled: true
+      name: "Trending + my niche"
+      description: "Whatever people are talking about this week (a movie, match, viral moment, season or event) connected to the author's niche in a fun, light way."
+
+carousel:
+  theme: auto                  # auto | midnight | aurora | forest | sunset | paper
+  photos: false                # true = add a free Pexels stock photo to carousel covers (needs PEXELS_API_KEY)
+
+# Optional quality helpers; failures never block a draft or batch.
+quality:
+  second_opinion_enabled: true
+  second_opinion: [gemini]
+  gemini_models: [gemini-3.5-flash, gemini-2.5-flash]
+
+images:
+  signature: true              # add a small owner name signature after image verification
+  style: poster                # poster SOP (prompts/image_sop.md): headline + sub-headline + 3D scene/split + labels + punchline
+  max_attempts: 3              # poster images carry more text; allow one extra redraw when the checker finds a spelling issue
+
+writer:
+  engine: auto                 # Claude Code if found, then Gemini, then Anthropic API
+  gemini_models: [gemini-3.5-flash, gemini-2.5-flash]
+  fallback_to_api: true        # if Claude Code fails and ANTHROPIC_API_KEY is set in .env, use the API
+  claude_cli: ""               # full path to claude / claude.exe. Blank = auto-detect
+  claude_model: ""             # blank = your Claude Code default. Or "opus" / "sonnet"
+  api_model: "claude-sonnet-5-5"
+  timeout_seconds: 1200
+  max_fix_rounds: 2            # rewrite rounds for posts that fail the checklist, before a full regenerate
+
+linkedin:
+  api_version: auto            # auto = finds a working LinkedIn-Version itself. Or e.g. "202608"
+  visibility: PUBLIC
+
+app:
+  port: 8787                   # the app runs at http://localhost:8787
+  autostart: true              # start quietly when you log in to Windows (and restart it if it ever stops)
+  open_on_startup: true        # also open the app page in your browser after you log in
+  engine_every_seconds: 60     # while the app is open it checks every minute if a post is due

@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Ghostwriter</title>
+<!--GW_BOOT-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --card: #ffffff;
+    --ink: #17171c;
+    --ink-2: #5c5c66;
+    --ink-3: #8a8a94;
+    --rule: #e7e3dc;
+    --soft: #f8f6f2;
+    --accent: #4f46e5;
+    --accent-2: #eef0ff;
+    --accent-ink: #3730a3;
+    --red: #c2410c; --red-soft: #fdeee6;
+    --amber: #b45309; --amber-soft: #fdf3e1;
+    --green: #15803d; --green-soft: #e7f6ec;
+    --blue: #0a66c2;
+    --shadow: 0 1px 2px rgba(20,20,30,.05), 0 4px 16px rgba(20,20,30,.05);
+    --radius: 14px;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121216; --card: #1c1c22; --ink: #ececf1; --ink-2: #a8a8b3; --ink-3: #7c7c88; --rule: #2d2d36; --soft: #24242c;
+      --accent: #8b85ff; --accent-2: #262546; --accent-ink: #c7c4ff;
+      --red: #fb8a5c; --red-soft: #3a2119; --amber: #f5b454; --amber-soft: #352a17; --green: #5fd38a; --green-soft: #17301f;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); }
+  a { color: var(--accent-ink); text-underline-offset: 2px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  [hidden] { display: none !important; }
+
+  /* header */
+  header { background: var(--card); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 5; }
+  .top { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), #ec4899); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .brand small { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink-3); letter-spacing: 0; }
+  .health { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
+  .pill b { color: var(--ink); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+  .dot.ok { background: var(--green); } .dot.warn { background: var(--amber); } .dot.bad { background: var(--red); }
+  nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  nav button { border: 0; background: none; padding: 10px 14px 12px; cursor: pointer; color: var(--ink-2); border-bottom: 2.5px solid transparent; white-space: nowrap; font-weight: 500; }
+  nav button:hover { color: var(--ink); }
+  nav button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+  nav .count { font-size: 12px; background: var(--accent-2); color: var(--accent-ink); border-radius: 999px; padding: 1px 7px; margin-left: 6px; font-weight: 600; }
+  nav .count:empty { display: none; }
+
+  main { padding: 26px 0 90px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; }
+  h2 { font-size: 18px; margin: 30px 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  .sub { color: var(--ink-2); margin: 0; }
+  .muted { color: var(--ink-3); font-size: 13px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* buttons */
+  .btn { border: 1px solid var(--rule); background: var(--card); padding: 8px 14px; border-radius: 10px; cursor: pointer; line-height: 1.2; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { border-color: var(--ink-3); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.approve { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.danger { color: var(--red); }
+  .btn.danger.solid { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.ghost { border-color: transparent; background: transparent; }
+  .btn.small { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .link { background: none; border: 0; padding: 0; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-size: inherit; }
+
+  /* banners */
+  .banner { border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; background: var(--red-soft); border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
+  .banner.info { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 25%, transparent); }
+  .banner b { display: block; margin-bottom: 2px; }
+  .banner p { margin: 2px 0 0; }
+  .banner .row { margin-top: 10px; }
+
+  /* week strip */
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; }
+  .wday { padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); min-height: 98px; display: flex; flex-direction: column; gap: 4px; cursor: default; }
+  .wday.has { cursor: pointer; }
+  .wday.has:hover { border-color: var(--accent); }
+  .wday .d { font-weight: 700; font-size: 13px; }
+  .wday .t { font-size: 12px; color: var(--ink-3); }
+  .wday .topic { font-size: 12.5px; line-height: 1.35; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wday.empty { border-style: dashed; background: transparent; box-shadow: none; }
+  .wday.done { opacity: .6; }
+  .media { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; width: fit-content; }
+  .m-image { background: #fde8f3; color: #9d174d; } .m-carousel { background: #e6f0ff; color: #1e40af; } .m-text { background: #eef0f3; color: #374151; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .m-image { background: #3b1a2c; color: #f9a8d4; } :root:not([data-theme="light"]) .m-carousel { background: #1b2a45; color: #93c5fd; } :root:not([data-theme="light"]) .m-text { background: #2a2d33; color: #d1d5db; } }
+
+  /* status chips */
+  .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .s-pending { background: var(--amber-soft); color: var(--amber); }
+  .s-approved { background: var(--green-soft); color: var(--green); }
+  .s-needs_attention { background: var(--red-soft); color: var(--red); }
+
+  /* progress */
+  .progress { margin: 0 0 22px; overflow: hidden; }
+  .progress-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule); background: var(--soft); }
+  .progress ol { list-style: none; margin: 0; padding: 10px 16px 12px; max-height: 260px; overflow-y: auto; font-size: 13.5px; }
+  .progress li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 3px 0; }
+  .progress li time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .progress li.ok { color: var(--green); font-weight: 600; }
+  .progress li.error, .progress li.warn { color: var(--red); }
+  .spinner { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  /* forms */
+  .panel { padding: 18px; margin: 0 0 22px; }
+  .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px; align-items: end; }
+  label { display: block; font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+  label > input, label > select, label > textarea { display: block; width: 100%; margin-top: 5px; }
+  input[type=text], input[type=number], input[type=time], select, textarea { border: 1px solid var(--rule); border-radius: 10px; padding: 9px 11px; background: var(--card); }
+  textarea { line-height: 1.5; resize: vertical; width: 100%; }
+  .check { display: flex; gap: 8px; align-items: flex-start; color: var(--ink); font-weight: 500; }
+  label.check > input { display: inline-block; width: auto; margin: 4px 0 0; flex: none; accent-color: var(--accent); }
+  .hint { font-size: 13px; color: var(--ink-3); margin: 6px 0 0; }
+
+  /* queue posts */
+  .post-row { display: grid; grid-template-columns: 150px minmax(0, 590px) 1fr; gap: 22px; padding: 22px 0; border-top: 1px solid var(--rule); scroll-margin-top: 120px; }
+  .rail .date { font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+  .rail .time { color: var(--ink-3); margin-bottom: 8px; font-size: 14px; }
+  .rail .type { margin-top: 10px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+  .rail .auto { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  .rail .series { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent-2); padding: 3px 8px; border-radius: 8px; display: inline-block; }
+
+  .li-post { padding: 16px 18px 12px; }
+  .li-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; display: grid; place-items: center; font-weight: 800; flex: none; }
+  .li-head b { display: block; font-size: 14.5px; }
+  .li-head span { font-size: 12.5px; color: var(--ink-3); }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; }
+  .fold { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--ink-3); font-size: 12.5px; }
+  .fold::before, .fold::after { content: ""; flex: 1; border-top: 1px dashed var(--rule); }
+  .li-media { margin: 12px -18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--soft); }
+  .li-media img.big { display: block; width: 100%; max-height: 620px; object-fit: contain; cursor: zoom-in; }
+  .li-media .noimg { padding: 22px 18px; font-size: 13.5px; color: var(--ink-2); }
+  .thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 132px; gap: 8px; overflow-x: auto; padding: 12px 18px; }
+  .thumbs img { width: 132px; height: 165px; object-fit: cover; border-radius: 8px; border: 1px solid var(--rule); display: block; }
+  .vote-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding-top: 10px; font-size: 13px; color: var(--ink-2); }
+  .vote { border: 1px solid var(--rule); background: var(--card); border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
+  .vote:hover { border-color: var(--ink-3); }
+  .vote[aria-pressed="true"].up { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .vote[aria-pressed="true"].down { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+  .post-edit textarea { min-height: 340px; }
+  .counter { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+  .counter.over { color: var(--red); font-weight: 700; }
+  .meta { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+  .meta p { margin: 4px 0; }
+  .meta b { color: var(--ink); }
+  .issues { margin: 10px 0 0; padding: 10px 12px; background: var(--amber-soft); border-radius: 10px; font-size: 13.5px; }
+  .issues.hard { background: var(--red-soft); color: var(--red); }
+  .issues ul { margin: 4px 0 0; padding-left: 18px; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+  .score { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 8px; background: var(--soft); }
+  .score.good { background: var(--green-soft); color: var(--green); }
+  .score.low { background: var(--red-soft); color: var(--red); }
+  .side { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .side .btn { width: 180px; justify-content: flex-start; }
+  .inline { padding: 14px; width: 100%; max-width: 320px; background: var(--soft); border: 1px solid var(--rule); border-radius: 12px; }
+  .inline p { margin: 0 0 8px; }
+  .inline input { width: 100%; }
+  .inline .row { margin-top: 8px; }
+  .empty { border: 1.5px dashed var(--rule); border-radius: var(--radius); padding: 28px; background: transparent; }
+  .empty h2 { margin-top: 0; }
+
+  /* ideas */
+  .ideas-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+  .idea { padding: 16px 18px; margin-bottom: 12px; }
+  .idea-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .idea-head h3 { font-size: 16px; margin: 0; }
+  .idea .details { white-space: pre-wrap; color: var(--ink-2); font-size: 13.5px; margin: 6px 0 10px; max-height: 7.5em; overflow: hidden; }
+  .parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+  .part { font-size: 12px; padding: 4px 9px; border-radius: 8px; background: var(--soft); border: 1px solid var(--rule); }
+  .part.drafted { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+  .part.published { background: var(--green-soft); border-color: transparent; color: var(--green); }
+  .tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
+  .tag.open { background: var(--accent-2); color: var(--accent-ink); }
+  .tag.done { background: var(--green-soft); color: var(--green); }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-top: 5px; }
+  .seg button { border: 0; background: var(--card); padding: 8px 12px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  /* published */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+  .kpi { padding: 14px 16px; }
+  .kpi b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .kpi span { color: var(--ink-3); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 700; font-size: 13px; color: var(--ink-2); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pub { padding: 16px 18px; margin-bottom: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+  .pub-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-bottom: 8px; }
+  .pub-head .topic { font-weight: 700; }
+  .pub-head .when { color: var(--ink-3); font-size: 13px; }
+  .pub .nums { display: grid; grid-template-columns: repeat(4, minmax(70px, 1fr)) auto; gap: 8px; align-items: end; }
+  .pub .nums input { width: 100%; padding: 6px 8px; }
+  .pub img.thumb { width: 108px; height: 135px; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); }
+
+  /* taste */
+  .taste-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .profile { padding: 18px 20px; white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+  .fb { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 13.5px; }
+  .fb:first-child { border-top: 0; }
+  .fb .v { font-weight: 700; }
+  .fb .v.up { color: var(--green); } .fb .v.down { color: var(--red); }
+
+  /* settings */
+  .settings section { padding: 20px; margin-bottom: 14px; }
+  .settings h2 { margin: 0 0 4px; }
+  .settings .sub { margin-bottom: 14px; }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .dayset { border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
+  .dayset input[type=time] { width: 100%; margin-top: 6px; }
+  .mix { display: grid; grid-template-columns: 1fr 90px 70px; gap: 8px 12px; align-items: center; max-width: 560px; }
+  .mix .h { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+  .themes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .theme { border: 2px solid var(--rule); border-radius: 12px; padding: 8px 12px 10px; cursor: pointer; background: var(--card); text-align: left; min-width: 120px; }
+  .theme[aria-pressed="true"] { border-color: var(--accent); }
+  .swatch { display: flex; gap: 4px; margin-bottom: 6px; }
+  .swatch i { display: block; width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); }
+  .switch-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .switch-row:first-of-type { border-top: 0; }
+  .switch-row input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); }
+  .switch-row .sub { margin: 2px 0 0; font-size: 13.5px; }
+
+  /* activity */
+  .log { font: 12.5px/1.55 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 14px; max-height: 520px; overflow: auto; }
+  .notes { padding: 6px 18px; margin: 0; list-style: none; }
+  .notes li { padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+  .notes li:first-child { border-top: 0; }
+
+  #flash { position: fixed; left: 20px; bottom: 20px; max-width: 480px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 12px; display: none; z-index: 20; box-shadow: var(--shadow); }
+  #flash.error { background: var(--red); color: #fff; }
+  #setup { position: fixed; inset: 0; z-index: 50; overflow: auto; background: var(--bg); padding: 18px; }
+  .setup-box { max-width: 720px; margin: 4vh auto; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: clamp(18px,4vw,38px); box-shadow: var(--shadow); }
+  .setup-top { display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--ink-2); }
+  .setup-meter { height:8px; background:var(--soft); border-radius:99px; margin:16px 0 28px; overflow:hidden; }
+  .setup-meter i { display:block; height:100%; background:var(--accent); }
+  .setup-box h1 { margin-bottom:8px; } .setup-box .why { color:var(--ink-2); margin:0 0 20px; }
+  .setup-box textarea { min-height:110px; } .setup-box .stepbody { display:grid; gap:12px; }
+  .setup-box .stepnav { display:flex; justify-content:space-between; gap:12px; margin-top:24px; }
+  .setup-box .guide { padding-left:22px; } .setup-box .guide li { margin:7px 0; }
+  .setup-box input[type=password], .setup-box input[type=text] { width: 100%; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: var(--card); color: var(--ink); font: inherit; }
+  .wiz-card { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; margin: 0 0 14px; background: var(--soft); }
+  .wiz-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; } .wiz-row input { flex: 1 1 220px; }
+  .wiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 8px 0; }
+  .wiz-ok { background: #e8f8ef; color: #136c3a; border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; font-weight: 600; }
+  .wiz-msg { margin-top: 12px; min-height: 1.4em; font-weight: 600; } .wiz-msg.bad { color: var(--red, #d33); } .wiz-msg.good { color: #1a8a4a; }
+  .wiz-avatar { width: 36px; height: 36px; border-radius: 50%; vertical-align: middle; margin-right: 8px; }
+  .wiz-drop { display: block; border: 2px dashed var(--rule); border-radius: 14px; padding: 22px; text-align: center; cursor: pointer; margin-top: 8px; background: var(--card); color: var(--ink); }
+  .wiz-drop.over { border-color: var(--accent); } .wiz-drop input { display: none; }
+  .wiz-choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--rule); border-radius: 12px; padding: 12px; margin: 8px 0; cursor: pointer; color: var(--ink); }
+  .setup-box .wiz-choice input { width: auto; flex: none; margin-top: 4px; accent-color: var(--accent); } .wiz-choice span { flex: 1; }
+  .wiz-genre { display: grid; gap: 6px; border: 1px solid var(--rule); border-radius: 12px; padding: 10px; margin: 8px 0; } .wiz-genre textarea { min-height: 60px; }
+  .wiz-h3 { margin: 18px 0 8px; font-size: 16px; } .wiz-more { margin: 6px 0 12px; } .wiz-more summary { cursor: pointer; color: var(--accent-ink); }
+  .wiz-steps > li { margin: 12px 0; } .setup-box .btn.big { padding: 12px 20px; font-size: 15px; }
+  .setup-box textarea { width: 100%; }
+  @media (prefers-color-scheme: dark) { .wiz-ok { background: #173626; color: #9be2b9; } }
+  @media(max-width:520px) { #setup { padding:8px; } .setup-box { margin:0 auto; min-height:calc(100vh - 16px); padding:20px 16px; } }
+  #zoom { position: fixed; inset: 0; background: rgba(10,10,15,.85); display: none; place-items: center; z-index: 30; cursor: zoom-out; padding: 20px; }
+  #zoom img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+
+  @media (max-width: 980px) {
+    .ideas-grid, .taste-grid { grid-template-columns: 1fr; }
+    .week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .post-row { grid-template-columns: 1fr; gap: 12px; }
+    .rail { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+    .rail .time, .rail .type { margin: 0; }
+    .side { flex-direction: row; flex-wrap: wrap; }
+    .side .btn { width: auto; }
+    .pub { grid-template-columns: 1fr; }
+    .pub .nums { grid-template-columns: repeat(2, 1fr); }
+    .mix { grid-template-columns: 1fr 70px 60px; }
+    .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) { .wrap { padding: 0 16px; } .health .pill.opt { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">G</div><div>Ghostwriter<small>AI-first LinkedIn, one week at a time</small></div></div>
+      <div class="health" id="health"></div>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" aria-selected="true" data-tab="queue">Queue<span class="count" id="qcount"></span></button>
+      <button role="tab" aria-selected="false" data-tab="ideas">My ideas<span class="count" id="icount"></span></button>
+      <button role="tab" aria-selected="false" data-tab="published">Published<span class="count" id="pcount"></span></button>
+      <button role="tab" aria-selected="false" data-tab="taste">My taste</button>
+      <button role="tab" aria-selected="false" data-tab="settings">Settings</button>
+      <button role="tab" aria-selected="false" data-tab="activity">Activity</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="banner" hidden role="alert"></div>
+  <div class="banner info" id="warn-li" hidden></div>
+
+  <!-- ================= QUEUE ================= -->
+  <section id="tab-queue">
+    <div class="bar">
+      <div>
+        <h1>Coming up</h1>
+        <p class="sub" id="queue-summary">Loading...</p>
+      </div>
+      <div class="row">
+        <button class="btn approve" id="approve-all">Approve all waiting</button>
+        <button class="btn" id="toggle-write">+ New post</button>
+        <button class="btn primary" id="gen-week">Generate next week</button>
+      </div>
+    </div>
+
+    <div class="week" id="week"></div>
+    <p class="muted" id="rule-note" style="margin:-8px 0 18px"></p>
+
+    <div class="card progress" id="progress" hidden>
+      <div class="progress-head"><b id="prog-title"></b><span id="prog-state"></span></div>
+      <ol id="prog-steps" aria-live="polite"></ol>
+    </div>
+
+    <div class="card panel" id="write-panel" hidden>
+      <h2 style="margin:0 0 4px">New post</h2>
+      <p class="sub" style="margin-bottom:14px">Tell it what you want, in Hindi, English or Hinglish. The AI researches it, writes it in your voice, and the editor checklist must pass before it can go live. Leave the box empty and it picks this week's best AI topic. Want several related posts? Use <button class="link" id="goto-ideas">My ideas</button>.</p>
+      <label>What should this post say?
+        <textarea id="w-brief" rows="6" placeholder="Example: I built an app that reminds clinic patients on WhatsApp. Make a light, funny post on how much time the reception saved. End with an easy question."></textarea>
+      </label>
+      <div class="grid-form" style="margin-top:12px">
+        <label>Post type <select id="w-pillar"><option value="">Claude decides</option></select></label>
+        <label>Genre <select id="w-genre"><option value="">Claude decides</option></select></label>
+        <label>Media
+          <select id="w-media"><option value="auto">Auto (follows the weekly mix)</option><option value="image">With a 3D cartoon image</option><option value="text">Text only</option><option value="carousel">Carousel (slides)</option></select>
+        </label>
+        <label>When <select id="w-day"></select></label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="w-go">Create post</button>
+        <button class="btn ghost" id="w-cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div id="queue"></div>
+  </section>
+
+  <!-- ================= IDEAS ================= -->
+  <section id="tab-ideas" hidden>
+    <div class="bar">
+      <div>
+        <h1>My ideas</h1>
+        <p class="sub">Your own topics: something you built, a client win, an opinion. Add one idea, or ask for a series of related posts. Your ideas get the first slots of the week.</p>
+      </div>
+    </div>
+    <div class="ideas-grid">
+      <div class="card panel">
+        <h2 style="margin:0 0 12px" id="idea-form-title">Add an idea</h2>
+        <label>Title <input type="text" id="i-title" maxlength="120" placeholder="e.g. My new clinic reminder app"></label>
+        <label style="margin-top:12px">Tell me everything (what it is, why, numbers, who it helps, the funny part)
+          <textarea id="i-details" rows="8" placeholder="e.g. I built an app that sends WhatsApp reminders to clinic patients. Before: the receptionist called 40 patients every evening. Now: zero calls, no-shows dropped. Built in 2 weeks with AI tools."></textarea>
+        </label>
+        <div class="grid-form" style="margin-top:12px">
+          <label>How many posts
+            <select id="i-count"><option value="1">1 post</option><option value="2">2 related posts</option><option value="3">3 related posts (series)</option><option value="4">4 related posts</option><option value="5">5 related posts</option><option value="6">6 related posts</option></select>
+          </label>
+          <label>Spread
+            <select id="i-spread"><option value="one_per_week">One per week</option><option value="this_week">All in the coming days</option></select>
+          </label>
+          <label>Media
+            <select id="i-media"><option value="auto">Auto</option><option value="image">3D cartoon image</option><option value="text">Text only</option><option value="carousel">Carousel</option></select>
+          </label>
+        </div>
+        <p class="hint">A series gets a different angle per post (the problem, how it works, lessons, results...) and each post knows what the earlier ones said.</p>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" id="i-save-draft">Save and write now</button>
+          <button class="btn" id="i-save">Save for the next weekly batch</button>
+          <button class="btn ghost" id="i-cancel" hidden>Cancel edit</button>
+        </div>
+      </div>
+      <div>
+        <div id="ideas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLISHED ================= -->
+  <section id="tab-published" hidden>
+    <h1>Published</h1>
+    <p class="sub">Add the numbers from LinkedIn ("View analytics" under each post) once a week, and tap like or dislike. The weekly batch learns from both.</p>
+    <div class="kpis" id="kpis"></div>
+    <div id="bytype"></div>
+    <h2>Posts</h2>
+    <div id="published"></div>
+  </section>
+
+  <!-- ================= TASTE ================= -->
+  <section id="tab-taste" hidden>
+    <h1>My taste</h1>
+    <p class="sub">What the bot has learned from your likes, dislikes, approvals, edits and rejections. It reads this before every plan, post and image.</p>
+    <div class="kpis" id="taste-kpis"></div>
+    <div class="taste-grid">
+      <div>
+        <h2>Your taste profile</h2>
+        <div class="card profile" id="taste-profile"></div>
+        <h2>This week's improvement rules (Gemini + Codex/agy)</h2>
+        <div class="card profile" id="taste-improve" style="max-height:420px;overflow:auto"></div>
+        <h2>What's working (from your numbers)</h2>
+        <div class="card profile" id="taste-learn" style="max-height:520px;overflow:auto"></div>
+      </div>
+      <div>
+        <h2>Recent feedback</h2>
+        <div class="card" style="padding:6px 18px" id="taste-recent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="tab-settings" hidden>
+    <div class="settings">
+      <section class="card"><h2>My profile</h2><p class="sub">These details help each post sound like you.</p><div class="grid-form">
+        <label>Name<input id="s-name" type="text"></label><label>Short headline<input id="s-handle" type="text"></label>
+        <label>Niche<input id="s-niche" type="text"></label><label>Audience<input id="s-audience" type="text"></label>
+        <label>Language<input id="s-language" type="text"></label><label>Country<input id="s-country" type="text"></label>
+        <label style="grid-column:1/-1">About me<textarea id="s-about"></textarea></label>
+      </div></section>
+      <section class="card">
+        <h2>Approval</h2>
+        <p class="sub">How much say you want before something goes live.</p>
+        <label class="check"><input type="checkbox" id="s-ask"> Send new posts to me for approval</label>
+        <label class="check" style="margin-top:8px"><input type="checkbox" id="s-auto"> If I don't approve or reject, post anyway at the scheduled time</label>
+        <label style="max-width:300px;margin-top:12px">Remind me this many hours before an unapproved post goes live
+          <input type="number" id="s-remind" min="0" max="24" step="1">
+        </label>
+      </section>
+      <section class="card">
+        <h2>Posting days and times</h2>
+        <label style="max-width:360px">Time zone<input id="s-timezone" type="text" placeholder="America/New_York"></label>
+        <p class="sub">If the laptop is off or asleep at the time, the post goes out as soon as it's back on, the same day, until the catch-up time below.</p>
+        <div class="days" id="s-days"></div>
+        <div class="grid-form" style="margin-top:14px;max-width:640px">
+          <label>Post late until (same day) <input type="time" id="s-catchup"></label>
+          <label>Weekly batch day <select id="s-genday"></select></label>
+          <label>Batch time <input type="time" id="s-gentime"></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Weekly media mix</h2>
+        <p class="sub">How many posts a week get each kind of media. Default: 3 with a funny 3D cartoon image, 1 text-only, 1 carousel.</p>
+        <div class="grid-form" style="max-width:520px">
+          <label>With image <input type="number" id="s-mm-image" min="0" max="5"></label>
+          <label>Text only <input type="number" id="s-mm-text" min="0" max="5"></label>
+          <label>Carousel <input type="number" id="s-mm-carousel" min="0" max="3"></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Weekly content mix</h2>
+        <p class="sub">Posts per week of each type (max 5 a week in total).</p>
+        <div class="mix" id="s-mix"></div>
+      </section>
+      <section class="card">
+        <h2>Genres</h2>
+        <p class="sub">The subjects your posts rotate through.</p>
+        <div class="days" id="s-genres"></div>
+      </section>
+      <section class="card">
+        <h2>Carousel look</h2>
+        <p class="sub">Colour theme for the PDF slides. Auto picks one that suits each post.</p>
+        <div class="themes" id="s-themes"></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="s-photos"> Add a stock photo to the carousel cover</label>
+        <p class="hint" id="s-photo-note"></p>
+      </section>
+      <div class="row" style="margin-bottom:14px"><button class="btn primary" id="s-save">Save settings</button><button class="btn" id="setup-again">Run setup again</button></div>
+      <section class="card">
+        <h2>Start with the laptop</h2>
+        <div class="switch-row">
+          <input type="checkbox" id="s-autostart">
+          <div><label for="s-autostart"><b>Start automatically when I log in</b></label>
+            <p class="sub">The app runs quietly in the background, so posts go live on time. The 10-minute check restarts it if it ever stops, and a wake-up task wakes the laptop from sleep at posting time.</p></div>
+        </div>
+        <div class="switch-row">
+          <input type="checkbox" id="s-openstart">
+          <div><label for="s-openstart"><b>Open this page after I log in</b></label>
+            <p class="sub">Shows your queue once a day so you can approve posts. Off: a small notification instead.</p></div>
+        </div>
+        <p class="sub" id="s-engine" style="margin-top:6px"></p>
+        <div class="row" style="margin-top:10px"><button class="btn" id="restart">Restart the app</button></div>
+      </section>
+      <section class="card">
+        <h2>Connections</h2>
+        <p class="sub" id="s-conn"></p>
+        <div class="row">
+          <button class="btn" id="connect">Connect / renew LinkedIn</button>
+          <button class="btn" id="install">Turn on automation</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITY ================= -->
+  <section id="tab-activity" hidden>
+    <h1>Activity</h1>
+    <h2>Notifications</h2>
+    <ul class="card notes" id="notes"></ul>
+    <h2>Detailed log</h2>
+    <div class="card log" id="log"></div>
+  </section>
+</main>
+
+<div id="setup" hidden><div class="setup-box"><div class="setup-top"><b>LinkedIn Ghostwriter setup · <span id="setup-count">Step 1 of 5</span></b><button class="link" id="setup-skip">Skip for now</button></div><div class="setup-meter"><i id="setup-meter"></i></div><div id="setup-screen"></div></div></div>
+
+<div id="flash" role="status" aria-live="polite"></div>
+<div id="zoom" role="dialog" aria-label="Image preview"><img alt=""></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S = null;            // last state
+let open = {};           // per-post UI mode: {id: "edit"|"reject"|"regen"|"publish"|"redraw"}
+let editingIdea = null;
+let polling = null;
+const STATUS = { pending: "Waiting for you", approved: "Approved", needs_attention: "Needs a fix" };
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MEDIA = { image: ["m-image", "Image"], carousel: ["m-carousel", "Carousel"], text: ["m-text", "Text only"] };
+const TABS = ["queue","ideas","published","taste","settings","activity"];
+
+async function api(path, body) {
+  const opt = body === undefined ? { cache: "no-store" } : { method: "POST", headers: { "Content-Type": "application/json", "X-Ghostwriter": "1" }, body: JSON.stringify(body) };
+  let r;
+  try { r = await fetch(path, opt); } catch (e) { const err = new Error("The app is not answering."); err.offline = true; throw err; }
+  let data = {};
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok || data.ok === false) throw new Error(data.error || data.message || ("Request failed (" + r.status + ")"));
+  return data;
+}
+function flash(msg, isError) {
+  const f = $("#flash"); f.textContent = msg; f.className = isError ? "error" : ""; f.style.display = "block";
+  clearTimeout(flash.t); flash.t = setTimeout(() => f.style.display = "none", isError ? 7000 : 3500);
+}
+function mediaOf(p) { return p.media || (p.carousel ? "carousel" : (p.image || p.image_url ? "image" : "text")); }
+function mediaChip(m) { const x = MEDIA[m] || MEDIA.text; return `<span class="media ${x[0]}">${x[1]}</span>`; }
+function initials(name) { return (String(name || "Me").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2) || "Me").toUpperCase(); }
+
+// ---------------------------------------------------------------- tabs
+$$("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(t) {
+  if (!TABS.includes(t)) t = "queue";
+  $$("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  TABS.forEach(x => $("#tab-" + x).hidden = x !== t);
+  if (t === "activity") loadActivity();
+  if (t === "settings") renderSettings();
+  try { localStorage.setItem("gw-tab", t); } catch (e) {}
+}
+
+// ---------------------------------------------------------------- load (never gets stuck on "Loading...")
+let retryTimer = null, failCount = 0;
+function banner(kind, title, text, withRestart) {
+  const b = $("#banner");
+  if (!kind) { b.hidden = true; b.innerHTML = ""; return; }
+  b.className = "banner" + (kind === "info" ? " info" : "");
+  b.innerHTML = `<b>${esc(title)}</b><p>${text}</p>` + (withRestart ? `<div class="row"><button class="btn" id="banner-restart">Restart the app</button><button class="btn" id="banner-retry">Try again</button></div>` : "");
+  b.hidden = false;
+  const rs = $("#banner-restart"); if (rs) rs.onclick = restartApp;
+  const rt = $("#banner-retry"); if (rt) rt.onclick = () => load();
+}
+function scheduleRetry(ms) { clearTimeout(retryTimer); retryTimer = setTimeout(load, ms); }
+async function load() {
+  let st;
+  try { st = await api("/api/state"); }
+  catch (e) {
+    failCount++;
+    if (e.offline) {
+      banner("info", "Connecting to the app...", "The app is starting or restarting. This page retries by itself every few seconds. " +
+        (failCount > 6 ? "Still nothing? Double-click <b>LinkedIn Ghostwriter</b> on your desktop (or <b>start_app.bat</b>)." : ""), false);
+    } else {
+      banner("error", "The app couldn't load your queue", esc(e.message), true);
+    }
+    if (!S) $("#queue-summary").textContent = "Waiting for the app...";
+    scheduleRetry(failCount > 6 ? 10000 : 3000);
+    return;
+  }
+  failCount = 0;
+  if (!st.app || !st.week_status) {
+    banner("error", "An older copy of the app is still running",
+      "It is replaced automatically within 10 minutes. To fix it now, double-click <b>LinkedIn Ghostwriter</b> on your desktop or <b>start_app.bat</b> in the folder.", false);
+    $("#queue-summary").textContent = "Waiting for the new version...";
+    scheduleRetry(8000);
+    return;
+  }
+  if (window.GW_CODE && st.app.code && st.app.code !== window.GW_CODE) {
+    let n = 0; try { n = +sessionStorage.getItem("gw-reload") || 0; sessionStorage.setItem("gw-reload", n + 1); } catch (e) {}
+    if (n < 3) { location.reload(); return; }
+  }
+  try { sessionStorage.removeItem("gw-reload"); } catch (e) {}
+  S = st;
+  banner(null);
+  const parts = [["the status bar", renderHealth], ["the week", renderWeek], ["the queue", renderQueue], ["your ideas", renderIdeas],
+                 ["published posts", renderPublished], ["your taste", renderTaste], ["progress", () => renderProgress(S.progress)]];
+  const broken = [];
+  for (const [name, fn] of parts) { try { fn(); } catch (e) { console.error(e); broken.push(name + ": " + e.message); } }
+  if (broken.length) banner("error", "Part of the page couldn't be shown", esc(broken.join(" | ")) + "<br>Try Restart the app. If it keeps happening, check the Activity tab.", true);
+  if (S.progress && S.progress.running) startPolling();
+}
+async function restartApp() {
+  try { const r = await api("/api/restart", {}); flash(r.message); banner("info", "Restarting...", "The page reloads by itself in a few seconds.", false); scheduleRetry(4000); }
+  catch (e) { flash(e.message, true); }
+}
+
+function renderHealth() {
+  const h = S.health, li = h.linkedin;
+  const liCls = !li.connected ? "bad" : (li.days_left !== null && li.days_left <= 7 ? "warn" : "ok");
+  const liTxt = !li.connected ? "not connected" : (li.days_left === null ? "connected" : Math.max(0, Math.round(li.days_left)) + " days left");
+  const auto = String(h.automation || "");
+  const autoOff = /NOT INSTALLED/i.test(auto) || h.autostart === false;
+  const autoCls = autoOff ? "bad" : (/not Windows/.test(auto) ? "" : "ok");
+  const autoTxt = /NOT INSTALLED/i.test(auto) ? "off" : (h.autostart === false ? "on, no auto-start" : (/not Windows/.test(auto) ? "manual" : "on"));
+  const ws = S.week_status || { published: 0, cap: 5 };
+  $("#health").innerHTML =
+    `<span class="pill"><i class="dot ${liCls}"></i>LinkedIn <b>${liTxt}</b></span>` +
+    `<span class="pill opt"><i class="dot ${h.claude.found ? "ok" : (h.claude.api_fallback ? "warn" : "bad")}"></i>Claude <b>${h.claude.found ? "ready" : (h.claude.api_fallback ? "API backup" : "not found")}</b></span>` +
+    `<span class="pill"><i class="dot ${autoCls}"></i>Auto-post <b>${autoTxt}</b></span>` +
+    `<span class="pill">This week <b>${ws.published}/${ws.cap}</b></span>` +
+    `<span class="pill opt">Next <b>${esc(h.next_post || "none queued")}</b></span>`;
+  // LinkedIn login warning: posting stops when it expires
+  const w = $("#warn-li");
+  if (!li.connected || (li.days_left !== null && li.days_left <= 10)) {
+    const expired = !li.connected || li.days_left <= 0;
+    w.innerHTML = `<b>${expired ? "LinkedIn is not connected - nothing can be posted" : "LinkedIn login expires in " + Math.round(li.days_left) + " days"}</b>
+      <p>${expired ? "Connect it now, it takes one minute." : "After that, automatic posting stops. Renew it now: a LinkedIn tab opens, log in and click Allow."}</p>
+      <div class="row"><button class="btn primary small" id="warn-connect">${expired ? "Connect LinkedIn" : "Renew LinkedIn login"}</button></div>`;
+    w.className = "banner" + (expired ? "" : " info");
+    w.hidden = false;
+    $("#warn-connect").onclick = connectLinkedIn;
+  } else { w.hidden = true; }
+}
+
+// ---------------------------------------------------------------- week strip
+function renderWeek() {
+  const up = S.upcoming || [];
+  const byId = Object.fromEntries(S.queue.map(p => [p.id, p]));
+  $("#week").innerHTML = up.slice(0, 7).map(u => {
+    const p = u.draft ? byId[u.draft] : null;
+    const parts = u.label.split(", ");
+    if (!p) return `<div class="wday empty"><span class="d">${esc(parts[0])}</span><span class="t">${esc(parts[1] || "")}</span><span class="topic">Free slot</span></div>`;
+    return `<div class="wday has" data-jump="${esc(p.id)}" title="${esc(p.topic)}"><span class="d">${esc(parts[0])}</span><span class="t">${esc(parts[1] || "")}</span>
+      ${mediaChip(mediaOf(p))}<span class="topic">${esc(p.topic)}</span><span class="status s-${p.status}" style="font-size:11px;width:fit-content">${STATUS[p.status] || esc(p.status)}</span></div>`;
+  }).join("");
+  $$("#week [data-jump]").forEach(el => el.onclick = () => { const t = document.getElementById("d-" + el.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth" }); });
+}
+
+// ---------------------------------------------------------------- queue
+function foldIndex(text) {
+  let lines = 0, i = 0;
+  for (; i < text.length && i < 140; i++) { if (text[i] === "\n") { lines++; if (lines >= 3) break; } }
+  if (i >= text.length) return -1;
+  if (i >= 140) { const sp = text.lastIndexOf(" ", 140); if (sp > 80) i = sp; }
+  return i;
+}
+function renderQueue() {
+  const q = S.queue, waiting = q.filter(p => p.status === "pending").length, attn = q.filter(p => p.status === "needs_attention").length;
+  $("#qcount").textContent = q.length ? q.length : "";
+  $("#queue-summary").textContent = q.length
+    ? `${q.length} post${q.length > 1 ? "s" : ""} scheduled. ${waiting ? waiting + " waiting for you." : "Nothing waiting for you."}${attn ? " " + attn + " need a fix." : ""}`
+    : "Nothing scheduled yet.";
+  $("#approve-all").disabled = !waiting;
+  const a = S.approval, cu = (S.settings && S.settings.catch_up_until) || "21:30";
+  $("#rule-note").textContent = (!a.ask_me ? "Approval is off: new posts are approved automatically."
+    : a.auto_post_if_no_reply ? `Posts you don't approve or reject still go live at their time (reminder ${a.remind_hours_before} h before).`
+    : "Only posts you approve go live.") + ` Laptop off at post time? It posts as soon as it's back on, until ${cu} the same day.`;
+  if ($("#write-panel").hidden) {
+    const full = S.week_status.published >= S.week_status.cap;
+    $("#w-day").innerHTML = `<option value="">Next free slot</option>` +
+      (full ? "" : `<option value="now">Post live right now (after the checklist passes)</option>`) +
+      S.open_slots.map(s => `<option value="${s.date}">${esc(s.label)}</option>`).join("");
+    $("#w-pillar").innerHTML = `<option value="">Claude decides</option>` + Object.entries(S.pillars).filter(([k, p]) => p.enabled).map(([k, p]) => `<option value="${k}">${esc(p.name)}</option>`).join("");
+    $("#w-genre").innerHTML = `<option value="">Claude decides</option>` + Object.entries(S.genres).filter(([k, g]) => g.enabled).map(([k, g]) => `<option value="${k}">${esc(g.name)}</option>`).join("");
+  }
+  if (!q.length) {
+    $("#queue").innerHTML = `<div class="empty"><h2>No posts in the queue</h2>
+      <p>Click <b>Generate next week</b>: the AI researches what's trending in your niche this week, plans your posts (images, text and a carousel) and writes them in your voice in about 10 minutes. Or wait for the automatic batch on <b>${esc(S.health.next_batch)}</b>.</p></div>`;
+    return;
+  }
+  $("#queue").innerHTML = q.map(renderDay).join("");
+  q.forEach(p => wireDay(p));
+}
+function voteBtns(p, target) {
+  const v = target === "image" ? p.image_vote : p.owner_vote;
+  return `<button class="vote up" data-vote="1" data-target="${target}" aria-pressed="${v === 1}" title="I like this">&#128077; Like</button>` +
+         `<button class="vote down" data-vote="-1" data-target="${target}" aria-pressed="${v === -1}" title="Not my style">&#128078; Dislike</button>`;
+}
+function renderMedia(p) {
+  const m = mediaOf(p);
+  if (p.carousel_previews && p.carousel_previews.length) {
+    return `<div class="li-media"><div class="thumbs" aria-label="Carousel slides">` + p.carousel_previews.map((u, i) => `<a href="${esc(p.carousel_pdf)}" target="_blank" rel="noopener"><img src="${esc(u)}?v=${encodeURIComponent(p.id)}" alt="Slide ${i + 1}" loading="lazy"></a>`).join("") + `</div></div>` +
+      `<p class="meta"><a href="${esc(p.carousel_pdf)}" target="_blank" rel="noopener">Open the carousel PDF</a> <button class="link" data-act="rerender-car" style="margin-left:12px">Redraw slides</button></p>`;
+  }
+  if (p.carousel && p.carousel.slides) return `<p class="meta">Carousel with ${p.carousel.slides.length + 1} slides (not drawn yet) <button class="link" data-act="rerender-car">Draw it</button></p>`;
+  if (p.image_url) {
+    return `<div class="li-media"><img class="big" src="${esc(p.image_url)}?v=${encodeURIComponent(p.id + (p.image_engine || ""))}" alt="${esc((p.image && p.image.alt_text) || "Post image")}" loading="lazy" data-zoom></div>` +
+      `<div class="vote-bar"><span>Image${p.image_engine ? " by " + esc(p.image_engine) : ""}:</span>${voteBtns(p, "image")}<button class="link" data-act="redraw">Redraw image</button></div>`;
+  }
+  if (m === "image" || p.image) {
+    return `<div class="li-media"><div class="noimg">${p.image_error ? "The image couldn't be drawn: " + esc(p.image_error) + ". " : "Image not drawn yet. "}<button class="link" data-act="redraw">Draw it now</button>${p.image && p.image.scene ? `<details><summary>Scene</summary><p>${esc(p.image.scene)}</p></details>` : ""}</div></div>`;
+  }
+  return "";
+}
+function renderDay(p) {
+  const mode = open[p.id];
+  const [wd, dd, mon] = p.when.split(" ");
+  const time = p.when.split(", ")[1] || "";
+  const hard = p.issues.some(i => i.startsWith("[hard]"));
+  const name = (S.settings.profile && S.settings.profile.name) || "You";
+  let body;
+  if (mode === "edit") {
+    body = `<div class="post-edit"><textarea id="ta-${p.id}" aria-label="Post text">${esc(p.text)}</textarea>
+      <div class="counter" id="cnt-${p.id}"></div>
+      <div class="row" style="margin-top:8px"><button class="btn primary" data-act="save">Save changes</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>`;
+  } else {
+    const fi = foldIndex(p.text);
+    body = fi < 0 ? `<div class="text">${esc(p.text)}</div>`
+      : `<div class="text">${esc(p.text.slice(0, fi).replace(/\s+$/, ""))}</div><div class="fold">...see more</div><div class="text">${esc(p.text.slice(fi).replace(/^\s+/, ""))}</div>`;
+  }
+  const rv = p.review || {};
+  const passedAll = rv.verdict === "publish" && p.status !== "needs_attention";
+  const scoreCls = rv.overall == null ? "" : (passedAll ? "good" : "low");
+  const verdictTxt = passedAll ? ", passed" : (rv.verdict === "publish" ? ", but blocked by the checks above" : ", below the bar");
+  const review = rv.overall != null
+    ? `<div class="score ${scoreCls}">Editor checklist ${esc(rv.overall)}/10${verdictTxt}</div>` +
+      (rv.strengths || (rv.must_fix || []).length ? `<details><summary>Editor's notes</summary>${rv.strengths ? `<p>${esc(rv.strengths)}</p>` : ""}${(rv.must_fix || []).length ? `<ul>${rv.must_fix.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</details>` : "")
+    : "";
+  const issues = p.issues.length ? `<div class="issues ${hard ? "hard" : ""}"><b>${hard ? "Must fix before it can post" : "Quality notes"}</b><ul>${p.issues.map(i => `<li>${esc(i.replace(/^\[(hard|soft)\]\s*/, ""))}</li>`).join("")}</ul></div>` : "";
+  const hooks = p.hook_alternatives.length ? `<details><summary>Other hooks Claude considered</summary><ul>${p.hook_alternatives.map((h, i) => `<li>${esc(h)} <button class="link" data-hook="${i}">Use this hook</button></li>`).join("")}</ul></details>` : "";
+  const sources = p.sources.length ? `<details><summary>Sources (${p.sources.length})</summary><ul>${p.sources.map(s => `<li><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\//, "").slice(0, 70))}</a></li>`).join("")}</ul></details>` : "";
+  let side;
+  if (mode === "reject") side = `<div class="inline"><p><b>Delete this post?</b> A reason teaches the bot your taste.</p>
+      <input type="text" id="rr-${p.id}" placeholder="e.g. too generic, not funny, sounds like AI">
+      <div class="row"><button class="btn danger solid" data-act="reject-go">Reject and delete</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>`;
+  else if (mode === "regen") side = `<div class="inline"><p><b>Write a new version</b> for this slot.</p>
+      <input type="text" id="rg-${p.id}" placeholder="What should change? (optional)">
+      <div class="row"><button class="btn primary" data-act="regen-go">Rewrite it</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>`;
+  else if (mode === "redraw") side = `<div class="inline"><p><b>Draw a new image</b> for this post.</p>
+      <input type="text" id="rd-${p.id}" placeholder="What should change? e.g. make the boss look shocked">
+      <div class="row"><button class="btn primary" data-act="redraw-go">Redraw</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>`;
+  else if (mode === "publish") side = `<div class="inline"><p><b>Post this on LinkedIn right now</b> instead of ${esc(p.when)}?</p>
+      <div class="row"><button class="btn primary" data-act="publish-go">Post now</button><button class="btn ghost" data-act="cancel">Cancel</button></div></div>`;
+  else side = (p.status === "approved"
+        ? `<button class="btn" data-act="unapprove">Move back to waiting</button>`
+        : `<button class="btn approve" data-act="approve" ${hard ? "disabled title='Fix the problems first'" : ""}>&#10003; Approve</button>`) +
+      `<button class="btn" data-act="edit">Edit text</button>
+       <button class="btn" data-act="regen">Rewrite post</button>
+       ${mediaOf(p) === "image" ? `<button class="btn" data-act="redraw">Redraw image</button>` : ""}
+       <button class="btn" data-act="publish" ${hard ? "disabled" : ""}>Post now</button>
+       <button class="btn danger" data-act="reject">Reject</button>`;
+  const autoNote = p.status === "pending" && S.approval.auto_post_if_no_reply ? `<div class="auto">Posts automatically if you do nothing</div>` : "";
+  const series = p.idea_id ? `<div class="series">${esc(p.series_title || "Your idea")}${p.idea_count > 1 ? ` &middot; part ${esc(p.idea_part)}/${esc(p.idea_count)}` : ""}</div>` : "";
+  return `<article class="post-row" id="d-${esc(p.id)}">
+    <div class="rail">
+      <div class="date">${esc(wd)} ${esc(dd)} ${esc((mon || "").replace(",", ""))}</div>
+      <div class="time">${esc(time)}</div>
+      <span class="status s-${p.status}">${STATUS[p.status] || esc(p.status)}</span>
+      <div class="type">${mediaChip(mediaOf(p))}<br>${esc(p.pillar_name)}${p.genre_name ? "<br>" + esc(p.genre_name) : ""}</div>${series}${autoNote}
+    </div>
+    <div>
+      <div class="card li-post">
+        <div class="li-head"><div class="avatar">${esc(initials(name))}</div><div><b>${esc(name)}</b><span>${esc((S.settings.profile && S.settings.profile.handle) || "")}</span></div></div>
+        ${body}${mode === "edit" ? "" : renderMedia(p)}
+        <div class="vote-bar"><span>This post:</span>${voteBtns(p, "post")}<span class="muted">${p.chars} characters</span></div>
+      </div>
+      ${issues}
+      <div class="meta">
+        <p><b>${esc(p.topic)}</b>. ${esc(p.angle)}</p>
+        ${p.why_now ? `<p>Why now: ${esc(p.why_now)}</p>` : ""}
+        ${p.note ? `<p class="muted">${esc(p.note)}</p>` : ""}
+        ${p.brief ? `<details><summary>Your brief</summary><p style="white-space:pre-wrap">${esc(p.brief)}</p></details>` : ""}
+        ${review}${p.second_opinion && p.second_opinion.engine ? `<div class="score ${p.second_opinion.verdict === "publish" ? "good" : "low"}" style="margin-left:6px">Second check (${esc(p.second_opinion.engine)}): hook ${esc(p.second_opinion.hook_score)}/10, human ${esc(p.second_opinion.human_score)}/10</div>` : ""}${hooks}${sources}
+      </div>
+    </div>
+    <div class="side">${side}</div>
+  </article>`;
+}
+function wireDay(p) {
+  const el = document.getElementById("d-" + p.id); if (!el) return;
+  el.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(p, b.dataset.act));
+  el.querySelectorAll("[data-hook]").forEach(b => b.onclick = () => useHook(p, +b.dataset.hook));
+  el.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => vote(p.id, b.dataset.target, +b.dataset.vote, b.getAttribute("aria-pressed") === "true"));
+  el.querySelectorAll("[data-zoom]").forEach(im => im.onclick = () => zoom(im.src));
+  const ta = document.getElementById("ta-" + p.id);
+  if (ta) { const upd = () => { const n = ta.value.length, c = document.getElementById("cnt-" + p.id); c.textContent = n + " characters"; c.className = "counter" + (n > 1300 ? " over" : ""); }; ta.oninput = upd; upd(); ta.focus(); }
+}
+async function vote(id, target, v, already) {
+  try {
+    const r = await api("/api/feedback", { id, target, vote: already ? 0 : v, note: "" });
+    flash(already ? "Removed." : (v > 0 ? "Noted: you like this. More like it." : "Noted: less like this."));
+    await load();
+  } catch (e) { flash(e.message, true); }
+}
+async function act(p, a) {
+  const id = encodeURIComponent(p.id);
+  const val = pre => { const el = document.getElementById(pre + p.id); return el ? el.value : ""; };
+  try {
+    if (["edit","reject","regen","publish","redraw"].includes(a)) { open = { [p.id]: a }; return renderQueue(); }
+    if (a === "cancel") { open = {}; return renderQueue(); }
+    let r;
+    if (a === "approve") r = await api(`/api/posts/${id}/approve`, {});
+    if (a === "unapprove") r = await api(`/api/posts/${id}/unapprove`, {});
+    if (a === "rerender-car") r = await api(`/api/posts/${id}/rerender`, {});
+    if (a === "redraw-go") { r = await api(`/api/posts/${id}/rerender`, { note: val("rd-") }); startPolling(); }
+    if (a === "save") r = await api(`/api/posts/${id}/save`, { text: val("ta-") });
+    if (a === "reject-go") r = await api(`/api/posts/${id}/reject`, { reason: val("rr-") });
+    if (a === "regen-go") { r = await api(`/api/posts/${id}/regenerate`, { note: val("rg-") }); startPolling(); }
+    if (a === "publish-go") { r = await api(`/api/posts/${id}/publish`, {}); startPolling(); }
+    open = {}; flash((r && r.message) || "Done."); await load();
+  } catch (e) { flash(e.message, true); }
+}
+async function useHook(p, i) {
+  const lines = p.text.split("\n"); lines[0] = p.hook_alternatives[i];
+  try { await api(`/api/posts/${encodeURIComponent(p.id)}/save`, { text: lines.join("\n") }); flash("Hook swapped."); load(); } catch (e) { flash(e.message, true); }
+}
+function zoom(src) { const z = $("#zoom"); z.querySelector("img").src = src; z.style.display = "grid"; }
+$("#zoom").onclick = () => $("#zoom").style.display = "none";
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#zoom").style.display = "none"; });
+
+$("#approve-all").onclick = async () => { try { const r = await api("/api/approve-all", {}); flash(r.message); load(); } catch (e) { flash(e.message, true); } };
+$("#gen-week").onclick = async () => { try { await api("/api/generate-week", {}); flash("Started. Researching this week's trends in your niche..."); startPolling(); } catch (e) { flash(e.message, true); } };
+$("#toggle-write").onclick = () => { const p = $("#write-panel"); p.hidden = !p.hidden; if (!p.hidden) $("#w-brief").focus(); };
+$("#w-cancel").onclick = () => $("#write-panel").hidden = true;
+$("#goto-ideas").onclick = () => { $("#write-panel").hidden = true; showTab("ideas"); $("#i-title").focus(); };
+$("#w-day").onchange = () => { $("#w-go").textContent = $("#w-day").value === "now" ? "Create and post live" : "Create post"; };
+$("#w-go").onclick = async () => {
+  const when = $("#w-day").value, media = $("#w-media").value;
+  const body = { brief: $("#w-brief").value, pillar: $("#w-pillar").value, genre: $("#w-genre").value,
+                 carousel: media === "carousel" ? "yes" : (media === "auto" ? "auto" : "no"),
+                 image: media === "image" ? "yes" : (media === "auto" ? "auto" : "no"), media,
+                 date: when === "now" ? "" : when, post_now: when === "now" };
+  if (body.post_now && !confirmInline()) return;
+  try {
+    await api("/api/write-one", body);
+    $("#write-panel").hidden = true; $("#w-brief").value = ""; $("#w-day").value = ""; $("#w-go").textContent = "Create post";
+    flash(body.post_now ? "Started. It goes live as soon as it passes the editor checklist." : "Started. Watch the progress above.");
+    startPolling();
+  } catch (e) { flash(e.message, true); }
+};
+function confirmInline() {
+  const b = $("#w-go");
+  if (b.dataset.armed) { delete b.dataset.armed; return true; }
+  b.dataset.armed = "1"; const old = b.textContent; b.textContent = "Click again to confirm: post live";
+  setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = old; } }, 5000);
+  return false;
+}
+
+// ---------------------------------------------------------------- ideas
+function renderIdeas() {
+  const ideas = (S.ideas || []).filter(i => i.status !== "archived");
+  const openN = ideas.filter(i => i.status === "open" || i.status === "in_progress").length;
+  $("#icount").textContent = openN || "";
+  if (!ideas.length) {
+    $("#ideas").innerHTML = `<div class="empty"><h2>No ideas yet</h2><p>Add something you want to talk about: an app you built, a client result, an opinion, a funny office moment. Ask for 3 related posts and it plans a small series.</p></div>`;
+    return;
+  }
+  const order = { in_progress: 0, open: 1, done: 2 };
+  ideas.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || String(b.created_at).localeCompare(String(a.created_at)));
+  $("#ideas").innerHTML = ideas.map(i => {
+    const parts = (i.parts || []).map(pt => `<span class="part ${esc(pt.status)}" title="${esc(pt.topic || "")}">Part ${esc(pt.n)}: ${pt.status === "todo" ? "not written" : esc(pt.status)}${pt.date ? " &middot; " + esc(pt.date) : ""}</span>`).join("");
+    const todo = (i.parts || []).filter(pt => pt.status === "todo").length;
+    return `<div class="card idea" data-idea="${esc(i.id)}">
+      <div class="idea-head"><h3>${esc(i.title)}</h3><span class="tag ${i.status === "done" ? "done" : "open"}">${esc(i.status === "in_progress" ? "in progress" : i.status)}</span></div>
+      <div class="details">${esc(i.details)}</div>
+      <div class="row">${mediaChip(i.media === "auto" ? "text" : i.media).replace("Text only", i.media === "auto" ? "Auto media" : "Text only")}
+        <span class="tag">${i.count > 1 ? i.count + " related posts" : "1 post"}</span>${i.count > 1 ? `<span class="tag">${i.spread === "this_week" ? "coming days" : "one per week"}</span>` : ""}</div>
+      ${parts ? `<div class="parts">${parts}</div>` : ""}
+      <div class="row" style="margin-top:6px">
+        ${todo ? `<button class="btn primary small" data-iact="draft">Write ${todo > 1 ? "all " + todo + " now" : "it now"}</button>` : ""}
+        <button class="btn small" data-iact="edit">Edit</button>
+        <button class="btn small danger" data-iact="delete">Delete</button>
+      </div>
+    </div>`;
+  }).join("");
+  $$("#ideas [data-iact]").forEach(b => b.onclick = () => ideaAct(b.closest("[data-idea]").dataset.idea, b.dataset.iact, b));
+}
+function ideaBody() {
+  return { title: $("#i-title").value.trim(), details: $("#i-details").value.trim(), count: +$("#i-count").value || 1,
+           spread: $("#i-spread").value, media: $("#i-media").value };
+}
+function resetIdeaForm() {
+  editingIdea = null; $("#i-title").value = ""; $("#i-details").value = ""; $("#i-count").value = "1"; $("#i-spread").value = "one_per_week"; $("#i-media").value = "auto";
+  $("#idea-form-title").textContent = "Add an idea"; $("#i-cancel").hidden = true; $("#i-save-draft").hidden = false;
+}
+async function saveIdea(draftNow) {
+  const b = ideaBody();
+  if (!b.title && !b.details) return flash("Write a title or a few lines about the idea first.", true);
+  if (!b.title) b.title = b.details.split(/\n|\. /)[0].slice(0, 80);
+  try {
+    let r;
+    if (editingIdea) r = await api(`/api/ideas/${encodeURIComponent(editingIdea)}/update`, b);
+    else r = await api("/api/ideas", b);
+    const id = editingIdea || (r.idea && r.idea.id) || r.id;
+    resetIdeaForm();
+    if (draftNow && id) { const d = await api(`/api/ideas/${encodeURIComponent(id)}/draft`, {}); flash(d.message || "Writing your idea now..."); showTab("queue"); startPolling(); }
+    else flash(r.message || "Idea saved. It goes into the next weekly batch.");
+    await load();
+  } catch (e) { flash(e.message, true); }
+}
+$("#i-save").onclick = () => saveIdea(false);
+$("#i-save-draft").onclick = () => saveIdea(true);
+$("#i-cancel").onclick = resetIdeaForm;
+async function ideaAct(id, a, btn) {
+  const i = (S.ideas || []).find(x => x.id === id); if (!i) return;
+  try {
+    if (a === "edit") {
+      editingIdea = id; $("#i-title").value = i.title || ""; $("#i-details").value = i.details || ""; $("#i-count").value = String(i.count || 1);
+      $("#i-spread").value = i.spread || "one_per_week"; $("#i-media").value = i.media || "auto";
+      $("#idea-form-title").textContent = "Edit idea"; $("#i-cancel").hidden = false; $("#i-save-draft").hidden = true; $("#i-title").focus();
+      return;
+    }
+    if (a === "delete") {
+      if (!btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "Click again to delete"; setTimeout(() => { delete btn.dataset.armed; btn.textContent = "Delete"; }, 4000); return; }
+      const r = await api(`/api/ideas/${encodeURIComponent(id)}/delete`, {}); flash(r.message || "Deleted."); return load();
+    }
+    if (a === "draft") { const r = await api(`/api/ideas/${encodeURIComponent(id)}/draft`, {}); flash(r.message || "Writing..."); showTab("queue"); startPolling(); }
+  } catch (e) { flash(e.message, true); }
+}
+
+// ---------------------------------------------------------------- progress
+function renderProgress(pr) {
+  const box = $("#progress");
+  if (!pr || !pr.steps || !pr.steps.length) { box.hidden = true; return; }
+  const finishedAgo = pr.finished_at ? (Date.now() - new Date(pr.finished_at).getTime()) / 60000 : 0;
+  if (!pr.running && finishedAgo > 30) { box.hidden = true; return; }
+  box.hidden = false;
+  $("#prog-title").textContent = pr.title || "Working";
+  $("#prog-state").innerHTML = pr.running ? `<span class="spinner"></span>Running` : (pr.ok ? "Finished" : "Stopped");
+  const ol = $("#prog-steps");
+  ol.innerHTML = pr.steps.map(s => `<li class="${esc(s.level)}"><time>${esc(s.t)}</time><span>${esc(s.msg)}</span></li>`).join("");
+  ol.scrollTop = ol.scrollHeight;
+}
+function startPolling() {
+  if (polling) return;
+  setButtons(true);
+  polling = setInterval(async () => {
+    let pr; try { pr = await api("/api/progress"); } catch (e) { return; }
+    renderProgress(pr);
+    if (!pr.running) { clearInterval(polling); polling = null; setButtons(false); flash(pr.result || "Done.", pr.ok === false); load(); }
+  }, 2000);
+}
+function setButtons(busy) { ["#gen-week", "#w-go", "#i-save-draft"].forEach(s => $(s).disabled = busy); }
+
+// ---------------------------------------------------------------- published
+function pct(x) { return x == null ? "-" : (x * 100).toFixed(1) + "%"; }
+function renderPublished() {
+  const P = S.published, st = S.stats;
+  $("#pcount").textContent = P.length ? P.length : "";
+  const imps = P.reduce((a, p) => a + ((p.metrics || {}).impressions || 0), 0);
+  $("#kpis").innerHTML = `<div class="card kpi"><b>${st.posts_total}</b><span>posts published</span></div>
+    <div class="card kpi"><b>${st.posts_with_numbers}</b><span>with numbers</span></div>
+    <div class="card kpi"><b>${imps.toLocaleString("en-IN")}</b><span>impressions (last 40)</span></div>
+    <div class="card kpi"><b>${pct(st.overall_engagement_rate)}</b><span>average engagement</span></div>`;
+  const by = (st.by || {}).pillar || {};
+  const rows = Object.entries(by).sort((a, b) => b[1].avg_rate - a[1].avg_rate);
+  $("#bytype").innerHTML = rows.length ? `<h2>By content type</h2><div class="card" style="overflow-x:auto"><table><thead><tr><th>Content type</th><th class="num">Posts</th><th class="num">Avg engagement</th></tr></thead><tbody>` +
+    rows.map(([k, v]) => `<tr><td>${esc((S.pillars[k] || {}).name || k)}</td><td class="num">${v.n}</td><td class="num">${pct(v.avg_rate)}</td></tr>`).join("") + `</tbody></table></div>` : "";
+  if (!P.length) { $("#published").innerHTML = `<p class="sub">Nothing published yet.</p>`; return; }
+  $("#published").innerHTML = P.map(p => {
+    const m = p.metrics || {};
+    const f = k => `<label>${k[0].toUpperCase() + k.slice(1)}<input type="number" min="0" data-k="${k}" value="${m[k] ?? ""}"></label>`;
+    return `<div class="card pub pubrow" data-id="${esc(p.id)}">
+      <div>
+        <div class="pub-head"><span class="topic">${esc(p.topic)}</span><span class="when">${esc(p.date)}</span><span class="when">${esc(p.pillar_name)}${p.genre_name ? ", " + esc(p.genre_name) : ""}</span>
+          ${mediaChip(p.carousel ? "carousel" : (p.has_image ? "image" : "text"))}
+          ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open on LinkedIn</a>` : ""}${p.rate != null ? `<span class="when">Engagement ${pct(p.rate)}</span>` : ""}</div>
+        <div class="nums">${f("impressions")}${f("reactions")}${f("comments")}${f("reposts")}<button class="btn small" data-save>Save</button></div>
+        <div class="vote-bar">${voteBtns(p, "post")}</div>
+        <details><summary>Show the post</summary><div class="text" style="margin-top:8px">${esc(p.text)}</div></details>
+      </div>
+      ${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="Post image" loading="lazy" data-zoom>` : ""}
+    </div>`;
+  }).join("");
+  $$(".pubrow [data-save]").forEach(b => b.onclick = async () => {
+    const row = b.closest(".pubrow"), body = { id: row.dataset.id };
+    row.querySelectorAll("input[data-k]").forEach(i => body[i.dataset.k] = i.value);
+    try { const r = await api("/api/metrics", body); flash(r.message); load(); } catch (e) { flash(e.message, true); }
+  });
+  $$(".pubrow [data-vote]").forEach(b => b.onclick = () => vote(b.closest(".pubrow").dataset.id, "post", +b.dataset.vote, b.getAttribute("aria-pressed") === "true"));
+  $$(".pubrow [data-zoom]").forEach(im => im.onclick = () => zoom(im.src));
+}
+
+// ---------------------------------------------------------------- taste
+function renderTaste() {
+  const t = S.taste || {};
+  const recent = t.recent || [];
+  $("#taste-kpis").innerHTML = `<div class="card kpi"><b>${t.likes || 0}</b><span>things you liked</span></div>
+    <div class="card kpi"><b>${t.dislikes || 0}</b><span>things you disliked</span></div>
+    <div class="card kpi"><b>${recent.length}</b><span>recent signals</span></div>`;
+  $("#taste-profile").textContent = (t.profile || "").trim() || "Not built yet. Like or dislike a few posts and images (and approve, edit or reject drafts). The next weekly batch turns that into your taste profile.";
+  $("#taste-improve").textContent = (S.improvements || "").trim() || "Written by the Saturday batch: other AI models study your numbers and set rules for the next week.";
+  $("#taste-learn").textContent = (S.learnings || "").trim() || "Builds up from your LinkedIn numbers (add them in Published).";
+  const KIND = { approve: "Approved", reject: "Rejected", edit: "Edited before posting", regen_note: "Asked for a rewrite", image_regen: "Asked for a new image", vote: "" };
+  $("#taste-recent").innerHTML = recent.length ? recent.slice().reverse().map(e => {
+    const v = e.vote > 0 ? `<span class="v up">&#128077; Liked</span>` : (e.vote < 0 ? `<span class="v down">&#128078; Disliked</span>` : `<span class="v">${esc(KIND[e.kind] || e.kind || "Note")}</span>`);
+    return `<div class="fb">${v} ${esc(e.target === "image" ? "image" : "post")}${KIND[e.kind] && e.vote ? " &middot; " + esc(KIND[e.kind]) : ""}: <b>${esc(e.topic || e.id || "")}</b>
+      ${e.note ? `<div class="muted">"${esc(e.note)}"</div>` : ""}<div class="muted">${esc(String(e.at || "").slice(0, 16).replace("T", " "))}</div></div>`;
+  }).join("") : `<p class="sub" style="padding:12px 0">No feedback yet. Use the like / dislike buttons on posts and images.</p>`;
+}
+
+// ---------------------------------------------------------------- settings
+function renderSettings() {
+  if (!S) return;
+  const st = S.settings, a = st.approval;
+  $("#s-ask").checked = !!a.ask_me; $("#s-auto").checked = !!a.auto_post_if_no_reply; $("#s-remind").value = a.remind_hours_before;
+  $("#s-days").innerHTML = DAYS.map(d => `<div class="dayset"><label class="check"><input type="checkbox" data-day="${d}" ${st.week.post_days.includes(d) ? "checked" : ""}> ${d}</label>
+      <input type="time" data-time="${d}" value="${esc(st.week.post_times[d] || "09:30")}" aria-label="${d} time"></div>`).join("");
+  const [gd, gt] = String(st.week.generate_on).split(" ");
+  $("#s-genday").innerHTML = DAYS.map(d => `<option ${d === gd ? "selected" : ""}>${d}</option>`).join("");
+  $("#s-gentime").value = gt || "18:00";
+  $("#s-catchup").value = st.catch_up_until || "21:30";
+  $("#s-timezone").value = st.timezone || "Asia/Kolkata";
+  const mm = st.media_mix || S.media_mix || { image: 3, text: 1, carousel: 1 };
+  $("#s-mm-image").value = mm.image ?? 3; $("#s-mm-text").value = mm.text ?? 1; $("#s-mm-carousel").value = mm.carousel ?? 1;
+  $("#s-mix").innerHTML = `<span class="h">Content type</span><span class="h">Per week</span><span class="h">On</span>` +
+    Object.entries(S.pillars).map(([k, p]) => `<span>${esc(p.name)}</span><input type="number" min="0" max="7" data-mix="${k}" value="${p.per_week}" aria-label="${esc(p.name)} per week"><input type="checkbox" data-on="${k}" ${p.enabled ? "checked" : ""} aria-label="${esc(p.name)} on">`).join("");
+  $("#s-genres").innerHTML = Object.entries(S.genres).map(([k, g]) => `<div class="dayset"><label class="check"><input type="checkbox" data-genre="${k}" ${g.enabled ? "checked" : ""}> ${esc(g.name)}</label></div>`).join("");
+  const cur = (st.carousel && st.carousel.theme) || "auto";
+  const names = { auto: "Auto", midnight: "Midnight", aurora: "Aurora", forest: "Forest", sunset: "Sunset", paper: "Paper" };
+  $("#s-themes").innerHTML = `<button class="theme" data-theme="auto" aria-pressed="${cur === "auto"}"><span class="swatch">${Object.values(S.themes).slice(0, 4).map(t => `<i style="background:${t.bg}"></i>`).join("")}</span>Auto</button>` +
+    Object.entries(S.themes).map(([k, t]) => `<button class="theme" data-theme="${k}" aria-pressed="${cur === k}"><span class="swatch"><i style="background:${t.bg}"></i><i style="background:${t.accent}"></i></span>${names[k] || k}</button>`).join("");
+  $$("[data-theme]").forEach(b => b.onclick = () => $$("[data-theme]").forEach(x => x.setAttribute("aria-pressed", x === b)));
+  $("#s-name").value = (st.profile && st.profile.name) || ""; $("#s-handle").value = (st.profile && st.profile.handle) || "";
+  $("#s-niche").value = st.profile?.niche || ""; $("#s-audience").value = st.profile?.audience || ""; $("#s-language").value = st.profile?.language || ""; $("#s-country").value = st.profile?.country || ""; $("#s-about").value = st.profile?.about_me || "";
+  $("#s-photos").checked = !!(st.carousel && st.carousel.photos);
+  $("#s-photo-note").textContent = st.photos_ready ? "Stock photos are ready (Pexels key found)." : "Needs a free Pexels key in .env as PEXELS_API_KEY. Without it, covers use a designed graphic.";
+  const ap = st.app || {};
+  $("#s-autostart").checked = S.health.autostart === null || S.health.autostart === undefined ? ap.autostart !== false : !!S.health.autostart;
+  $("#s-openstart").checked = ap.open_on_startup !== false;
+  const eng = S.health.engine || {};
+  const ago = eng.last ? Math.max(0, Math.round((Date.now() - new Date(eng.last).getTime()) / 60000)) : null;
+  $("#s-engine").textContent = `The app is running (version ${S.app.version}). It checks for due posts every minute${ago === null ? "" : ago < 2 ? " (last check just now)" : ` (last check ${ago} min ago)`}.` +
+    (eng.update_waiting ? " An update is installed and loads as soon as the current job finishes." : "") +
+    (S.health.writer ? ` Writer: ${S.health.writer.engine || "not connected"}. ${S.health.writer.why || ""}` : "");
+  const li = S.health.linkedin;
+  $("#s-conn").textContent = (li.connected ? `LinkedIn is connected (${li.days_left == null ? "expiry unknown" : Math.round(li.days_left) + " days left"}). Renew any time to restart the 60-day login.` : "LinkedIn is not connected yet.") + ` Automation: ${S.health.automation}.`;
+}
+$("#s-save").onclick = async () => {
+  const days = $$("[data-day]").filter(c => c.checked).map(c => c.dataset.day);
+  const times = {}; $$("[data-time]").forEach(i => times[i.dataset.time] = i.value);
+  const counts = {}, on = {};
+  $$("[data-mix]").forEach(i => counts[i.dataset.mix] = +i.value || 0);
+  $$("[data-on]").forEach(i => on[i.dataset.on] = i.checked);
+  const mm = { image: +$("#s-mm-image").value || 0, text: +$("#s-mm-text").value || 0, carousel: +$("#s-mm-carousel").value || 0 };
+  const body = { approval: { ask_me: $("#s-ask").checked, auto_post_if_no_reply: $("#s-auto").checked, remind_hours_before: +$("#s-remind").value || 0 },
+    week: { post_days: days, post_times: times, generate_on: $("#s-genday").value + " " + $("#s-gentime").value, catch_up_until: $("#s-catchup").value || "21:30" },
+    pillar_counts: counts, pillar_enabled: on, media_mix: mm, carousels_per_week: mm.carousel,
+    genre_enabled: Object.fromEntries($$("[data-genre]").map(c => [c.dataset.genre, c.checked])),
+    carousel: { theme: (document.querySelector('[data-theme][aria-pressed="true"]') || {}).dataset?.theme || "auto", photos: $("#s-photos").checked },
+    profile: { name: $("#s-name").value, handle: $("#s-handle").value, niche: $("#s-niche").value, audience: $("#s-audience").value, language: $("#s-language").value, country: $("#s-country").value, about_me: $("#s-about").value },
+    timezone: $("#s-timezone").value.trim(),
+    app: { open_on_startup: $("#s-openstart").checked } };
+  const total = Object.entries(counts).filter(([k]) => on[k]).reduce((a, [, v]) => a + v, 0);
+  const cap = (S.week_status || {}).cap || 5, mtot = mm.image + mm.text + mm.carousel;
+  try { const r = await api("/api/settings", body); flash(r.message + (total > cap ? ` Note: the content mix adds up to ${total}, the weekly limit is ${cap}.` : "") + (mtot !== cap ? ` Media mix adds up to ${mtot} (weekly limit ${cap}).` : "")); await load(); renderSettings(); }
+  catch (e) { flash(e.message, true); }
+};
+async function connectLinkedIn() { try { await api("/api/connect-linkedin", {}); flash("A LinkedIn tab will open. Log in and click Allow."); showTab("queue"); startPolling(); } catch (e) { flash(e.message, true); } }
+$("#connect").onclick = connectLinkedIn;
+$("#s-autostart").onchange = async (ev) => {
+  const on = ev.target.checked; ev.target.disabled = true;
+  try { const r = await api("/api/autostart", { on }); flash(r.message); await load(); }
+  catch (e) { flash(e.message, true); ev.target.checked = !on; }
+  finally { ev.target.disabled = false; }
+};
+$("#s-openstart").onchange = async (ev) => {
+  try { await api("/api/settings", { app: { open_on_startup: ev.target.checked } }); flash(ev.target.checked ? "The app page will open after you log in." : "You'll get a small notification after you log in instead."); }
+  catch (e) { flash(e.message, true); }
+};
+$("#restart").onclick = restartApp;
+$("#install").onclick = async () => { try { const r = await api("/api/install-automation", {}); flash(r.message); load(); } catch (e) { flash(e.message, true); } };
+
+// ---------------------------------------------------------------- activity
+async function loadActivity() {
+  try {
+    const a = await api("/api/activity");
+    $("#notes").innerHTML = a.notifications.length ? a.notifications.map(n => `<li>${esc(n)}</li>`).join("") : "<li>No notifications yet.</li>";
+    $("#log").textContent = a.log.join("") || "The log is empty.";
+  } catch (e) { flash(e.message, true); }
+}
+
+// ---------------------------------------------------------------- first run (setup wizard)
+let setupStep = 1, setupPosts = [], setupProfile = null, setupImport = null, liTimer = null;
+const WIZ_TITLES = ["Connect your AI writer", "Connect LinkedIn", "Teach it your style", "When should it post?", "All set"];
+const WIZ_WHY = [
+  "This AI researches and writes your posts. Your key is saved only on this computer.",
+  "LinkedIn only lets apps post for you through your own free developer app. About 3 minutes, one time.",
+  "Your profile and past posts teach it how YOU write, so drafts sound like you, not like a robot.",
+  "Pick when posts go live. It uses your local time.",
+  "Your app is ready. You can change everything later in Settings."];
+function wizMsg(text, bad) { const m = $("#wiz-msg"); if (m) { m.textContent = text || ""; m.className = "wiz-msg" + (bad ? " bad" : text ? " good" : ""); } }
+function wizBusy(btn, on, label) { if (!btn) return; if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || "Working..."; btn.disabled = true; } else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; } }
+function aiReady() { return !!(S.health?.claude?.found || S.setup?.has_gemini_key || S.setup?.has_anthropic_key); }
+
+function wizStep1() {
+  const st = S.setup || {};
+  let h = "";
+  if (S.health?.claude?.found) h += `<div class="wiz-ok">✅ Found Claude Code. It will use your Claude login, no extra cost.</div><p class="hint">Optional: also add a free Gemini key below. It makes the AI images and is a backup writer.</p>`;
+  else if (st.has_gemini_key || st.has_anthropic_key) h += `<div class="wiz-ok">✅ AI key saved (${st.has_gemini_key ? "Google Gemini" : "Anthropic"}). You can continue.</div>`;
+  h += `<div class="wiz-card"><b>Free option (recommended): Google Gemini key</b>
+    <ol class="guide"><li>Click <a target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Get my free key</a> and sign in with Google.</li>
+    <li>Click <b>Create API key</b>, then <b>Copy</b>.</li><li>Paste it here and click <b>Test &amp; save</b>. The same key also makes your AI images.</li></ol>
+    <div class="wiz-row"><input id="wiz-key" type="password" autocomplete="off" placeholder="Paste your Gemini key"><button class="btn primary" id="wiz-ai">Test &amp; save</button></div></div>
+    <details class="wiz-more"><summary>I have an Anthropic (Claude) API key instead</summary>
+    <div class="wiz-row"><input id="wiz-anthropic" type="password" autocomplete="off" placeholder="sk-ant-..."><button class="btn" id="wiz-ai2">Test &amp; save</button></div></details>`;
+  return h;
+}
+function wizStep2() {
+  const st = S.setup || {}, redirect = st.redirect_uri || "http://localhost:8000/callback";
+  if (st.linkedin_connected) return `<div class="wiz-ok">✅ LinkedIn is connected${S.health?.linkedin?.days_left ? ` (${Math.round(S.health.linkedin.days_left)} days left)` : ""}. You can continue.</div><p class="hint">Need to reconnect later? Settings → LinkedIn.</p>`;
+  return `<ol class="guide wiz-steps">
+    <li><b>Create your app.</b> <a class="btn small" target="_blank" rel="noopener" href="https://www.linkedin.com/developers/apps/new">Open LinkedIn Developers ↗</a><br>
+      App name: <code>My Post Assistant</code> · LinkedIn Page: choose yours (no page? <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/setup/new/">create a free basic page</a>, just a name is enough) · upload any logo · tick the agreement · <b>Create app</b>.</li>
+    <li><b>Products</b> tab → click <b>Request access</b> on <b>Share on LinkedIn</b> and on <b>Sign In with LinkedIn using OpenID Connect</b>.</li>
+    <li><b>Auth</b> tab → <b>Authorized redirect URLs</b> → ✏️ → <b>Add redirect URL</b> → paste this exactly:<br>
+      <span class="wiz-row"><code id="wiz-redirect">${esc(redirect)}</code><button class="btn small" id="wiz-copy">Copy</button></span></li>
+    <li>On the same <b>Auth</b> tab, copy the <b>Client ID</b> and <b>Primary Client Secret</b> here:
+      <div class="wiz-grid"><label>Client ID<input id="wiz-cid" type="text" autocomplete="off" ${st.has_linkedin_app ? 'placeholder="Saved. Paste again only to change it"' : ""}></label>
+      <label>Client Secret<input id="wiz-secret" type="password" autocomplete="off" ${st.has_linkedin_app ? 'placeholder="Saved"' : ""}></label></div></li>
+    <li><button class="btn primary" id="wiz-connect">Connect my LinkedIn</button> A LinkedIn page opens: click <b>Allow</b>, then come back here.</li></ol>
+    <div id="wiz-li-who"></div>`;
+}
+function wizStep3() {
+  if (setupProfile) return wizProfileForm(setupProfile);
+  return `<div class="wiz-card"><b>Best: import your LinkedIn data</b>
+    <ol class="guide"><li>On LinkedIn: <b>Me</b> → <b>Settings &amp; Privacy</b> → <b>Data privacy</b> → <a target="_blank" rel="noopener" href="https://www.linkedin.com/mypreferences/d/download-my-data">Get a copy of your data</a>.</li>
+    <li>Tick <b>Posts</b>, <b>Profile</b> and <b>Positions</b> → <b>Request archive</b>.</li>
+    <li>LinkedIn emails you a link (often 10 minutes, up to 24 hours). Download the ZIP and choose it here:</li></ol>
+    <label class="wiz-drop" id="wiz-drop"><input id="wiz-zip" type="file" accept=".zip,application/zip"><span id="wiz-zip-name">📦 Click to choose the ZIP (or drop it here)</span></label>
+    <p class="hint">Read only on this computer. The ZIP is deleted after reading.</p></div>
+    <div class="wiz-card"><b>Quick: paste instead</b> <span class="hint">(you can import the ZIP later in Settings)</span>
+    <label>Your headline and About section<textarea id="wiz-about" placeholder="e.g. Founder at Acme. I help small shops sell online..."></textarea></label>
+    <label>3-10 of your past posts (put a line with --- between posts)<textarea id="wiz-text" style="min-height:160px" placeholder="First post...&#10;---&#10;Second post..."></textarea></label></div>
+    <button class="btn primary big" id="wiz-analyze">Analyze my profile</button>`;
+}
+function wizProfileForm(p) {
+  const f = (id, label, val, area) => `<label>${label}${area ? `<textarea id="${id}">${esc(val)}</textarea>` : `<input id="${id}" type="text" value="${esc(val)}">`}</label>`;
+  const genres = (p.genres || []).map((g, i) => `<div class="wiz-genre" data-g="${i}"><input type="text" class="g-name" value="${esc(g.name)}" aria-label="Topic name"><textarea class="g-desc" aria-label="Topic description">${esc(g.description)}</textarea><button class="link g-del" type="button">Remove</button></div>`).join("");
+  return `<div class="wiz-ok">✅ Here is what it learned${setupPosts.length ? ` from ${setupPosts.length} of your posts` : ""}. Change anything, then click <b>Looks good, save</b>.</div>
+    <div class="wiz-grid">${f("wp-name", "Name", p.name)}${f("wp-handle", "Short headline (on images)", p.handle)}${f("wp-language", "Language", p.language)}${f("wp-country", "Country (optional)", p.country)}</div>
+    ${f("wp-niche", "What you post about (niche)", p.niche, 1)}${f("wp-audience", "Who you write for (audience)", p.audience, 1)}${f("wp-about", "About you (context, never bragged about)", p.about_me, 1)}
+    ${f("wp-voice", "How you write (one point per line)", (p.voice_guide || []).join("\n"), 1)}
+    ${f("wp-stories", "Your real stories it may tell (one per line, only true ones)", (p.stories || []).join("\n"), 1)}
+    ${f("wp-avoid", "Avoid (topics or styles)", p.avoid)}
+    <h3 class="wiz-h3">Your weekly topics</h3><div id="wiz-genres">${genres}</div><button class="btn small" id="wiz-add-genre" type="button">+ Add a topic</button>
+    <p class="row" style="margin-top:14px"><button class="btn" id="wiz-redo" type="button">Start over</button></p>`;
+}
+function wizReadProfile() {
+  const v = id => ($("#" + id)?.value || "").trim();
+  const lines = id => v(id).split("\n").map(x => x.replace(/^[-*•]\s*/, "").trim()).filter(Boolean);
+  const genres = $$(".wiz-genre").map(el => ({ name: $(".g-name", el).value.trim(), description: $(".g-desc", el).value.trim() })).filter(g => g.name);
+  return { name: v("wp-name"), handle: v("wp-handle"), language: v("wp-language"), country: v("wp-country"), niche: v("wp-niche"), audience: v("wp-audience"),
+           about_me: v("wp-about"), voice_guide: lines("wp-voice"), stories: lines("wp-stories"), avoid: v("wp-avoid"), genres, pillar_counts: (setupProfile || {}).pillar_counts || {} };
+}
+function wizStep4() {
+  let zone = "Asia/Kolkata"; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || zone; } catch (e) {}
+  const wk = S.settings?.week || {}, days = wk.post_days || ["Mon","Tue","Wed","Thu","Fri"], times = wk.post_times || {};
+  const isWin = /Win/i.test(navigator.userAgent);
+  const ask = S.settings?.approval ? S.settings.approval.auto_post_if_no_reply !== false : true;
+  return `<label>Time zone<input id="wiz-zone" type="text" value="${esc(S.setup?.done && S.settings?.timezone ? S.settings.timezone : zone)}"></label>
+    <p class="hint">Detected from your browser. Example: Asia/Kolkata, Europe/London, America/New_York.</p>
+    <h3 class="wiz-h3">Posting days and time</h3>
+    <div class="days">${DAYS.map(d => `<div class="dayset"><label class="check"><input type="checkbox" data-wday="${d}" ${days.includes(d) ? "checked" : ""}> ${d}</label><input type="time" data-wtime="${d}" value="${esc(times[d] || "09:00")}" aria-label="${d} time"></div>`).join("")}</div>
+    <p class="hint">Max 1 post a day. Each post goes out a few minutes before or after the time, so it looks natural.</p>
+    <h3 class="wiz-h3">Approvals</h3>
+    <label class="wiz-choice"><input type="radio" name="wiz-appr" value="auto" ${ask ? "checked" : ""}><span><b>Show me first, post anyway if I don't reply</b><br><small>You get a reminder before it goes live. Easiest.</small></span></label>
+    <label class="wiz-choice"><input type="radio" name="wiz-appr" value="only" ${ask ? "" : "checked"}><span><b>Only post what I approve</b><br><small>Nothing goes live without your click.</small></span></label>
+    <label class="check" style="margin-top:12px"><input id="wiz-auto" type="checkbox" ${isWin ? "checked" : "disabled"}> Start with my computer ${isWin ? "(recommended)" : "(Windows only. On Mac/Linux keep the app running to post.)"}</label>`;
+}
+function wizStep5() {
+  return `<div class="wiz-ok">🎉 Setup complete.</div><p>Click below and it will research and write your first week. It takes a few minutes; you can watch it in the Queue.</p>
+    <p class="row"><button class="btn primary big" id="wiz-week">Write my first week now</button> <button class="btn" id="wiz-open">Open the app</button></p>`;
+}
+
+function showSetup() {
+  const box = $("#setup"), screen = $("#setup-screen");
+  if (liTimer) { clearInterval(liTimer); liTimer = null; }
+  box.hidden = false; $("#setup-meter").style.width = (setupStep * 20) + "%";
+  $("#setup-count").textContent = `Step ${setupStep} of 5`;
+  let html = `<h1>${WIZ_TITLES[setupStep - 1]}</h1><p class="why">${WIZ_WHY[setupStep - 1]}</p>`;
+  html += [wizStep1, wizStep2, wizStep3, wizStep4, wizStep5][setupStep - 1]();
+  html += `<div id="wiz-msg" class="wiz-msg" role="status" aria-live="polite"></div>`;
+  html += `<div class="stepnav"><button class="btn" id="wiz-back" ${setupStep === 1 ? "disabled" : ""}>Back</button>${setupStep < 5 ? `<button class="btn primary" id="wiz-next">${setupStep === 3 && setupProfile ? "Looks good, save" : "Continue"}</button>` : ""}</div>`;
+  screen.innerHTML = html;
+  screen.scrollTop = 0; box.scrollTop = 0;
+  wireSetup();
+}
+function wireSetup() {
+  const box = $("#setup");
+  $("#wiz-back").onclick = () => { if (setupStep > 1) { setupStep--; showSetup(); } };
+  $("#setup-skip").onclick = () => { box.hidden = true; try { sessionStorage.setItem("gw-skip-setup", "1"); } catch (e) {} showTab(startTab); };
+  const next = $("#wiz-next");
+  if (next) next.onclick = async () => {
+    try {
+      wizBusy(next, true, "Saving...");
+      if (setupStep === 1 && !aiReady()) throw Error("Add an AI key first (or click Skip for now at the top).");
+      if (setupStep === 2 && !S.setup?.linkedin_connected) {
+        if (!confirmSkipLinkedIn()) { wizBusy(next, false); return; }
+      }
+      if (setupStep === 3) {
+        if (!setupProfile) throw Error("Click Analyze my profile first, or Skip for now at the top.");
+        await saveWizardProfile();
+      }
+      if (setupStep === 4) await saveWizardSchedule();
+      setupStep++; await load(true); showSetup();
+    } catch (e) { wizBusy(next, false); wizMsg(e.message, true); }
+  };
+  const saveKey = async (kind, input, btn) => {
+    const key = ($(input)?.value || "").trim();
+    if (!key) return wizMsg("Paste the key first.", true);
+    try { wizBusy($(btn), true, "Testing..."); const r = await api("/api/setup/ai", { kind, key }); $(input).value = ""; await load(true); showSetup(); wizMsg(r.message || "Saved."); }
+    catch (e) { wizBusy($(btn), false); wizMsg(e.message, true); }
+  };
+  if ($("#wiz-ai")) $("#wiz-ai").onclick = () => saveKey("gemini", "#wiz-key", "#wiz-ai");
+  if ($("#wiz-ai2")) $("#wiz-ai2").onclick = () => saveKey("anthropic", "#wiz-anthropic", "#wiz-ai2");
+  if ($("#wiz-copy")) $("#wiz-copy").onclick = async () => { try { await navigator.clipboard.writeText($("#wiz-redirect").textContent); $("#wiz-copy").textContent = "Copied ✓"; } catch (e) { wizMsg("Select the address and press Ctrl+C.", true); } };
+  if ($("#wiz-connect")) $("#wiz-connect").onclick = async () => {
+    const btn = $("#wiz-connect");
+    try {
+      const cid = $("#wiz-cid").value.trim(), secret = $("#wiz-secret").value.trim();
+      if (cid || secret) { if (!cid || !secret) throw Error("Paste both the Client ID and the Client Secret."); await api("/api/setup/linkedin-keys", { client_id: cid, client_secret: secret }); $("#wiz-cid").value = ""; $("#wiz-secret").value = ""; await load(true); }
+      if (!S.setup?.has_linkedin_app) throw Error("Paste your Client ID and Client Secret first (step 4).");
+      wizBusy(btn, true, "Waiting for LinkedIn...");
+      await api("/api/connect-linkedin", {});
+      wizMsg("A LinkedIn page opened in your browser. Click Allow, then come back here.");
+      let tries = 0;
+      if (liTimer) clearInterval(liTimer);
+      const timer = liTimer = setInterval(async () => {
+        tries++;
+        try {
+          const r = await api("/api/setup/linkedin-status", {});
+          if (r.connected) {
+            clearInterval(timer); liTimer = null; await load(true); showSetup();
+            wizMsg("Connected as " + (r.name || "your LinkedIn profile") + ". Click Continue.");
+            if (r.picture) $("#wiz-msg").insertAdjacentHTML("afterbegin", `<img class="wiz-avatar" src="${esc(r.picture)}" alt="">`);
+          } else if (tries > 150) { clearInterval(timer); liTimer = null; wizBusy(btn, false); wizMsg("Still not connected. Check the LinkedIn tab for an error, then try again.", true); }
+        } catch (e) { /* keep waiting */ }
+      }, 2000);
+    } catch (e) { wizBusy(btn, false); wizMsg(e.message, true); }
+  };
+  const zip = $("#wiz-zip"), drop = $("#wiz-drop");
+  if (zip) zip.onchange = () => { $("#wiz-zip-name").textContent = zip.files[0] ? "📦 " + zip.files[0].name : "📦 Click to choose the ZIP"; };
+  if (drop) {
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) { const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]); zip.files = dt.files; zip.onchange(); } };
+  }
+  if ($("#wiz-analyze")) $("#wiz-analyze").onclick = async () => {
+    const btn = $("#wiz-analyze");
+    try {
+      const f = zip?.files?.[0], about = $("#wiz-about").value.trim(), pasted = $("#wiz-text").value.trim();
+      if (!f && !about && !pasted) throw Error("Choose your LinkedIn ZIP, or paste your About section and a few posts.");
+      wizBusy(btn, true, f ? "Reading your ZIP..." : "Analyzing...");
+      let text = "", posts = pasted ? pasted.split(/\n\s*-{3,}\s*\n/).map(x => x.trim()).filter(x => x.length > 20) : [];
+      if (f) {
+        if (f.size > 200 * 1024 * 1024) throw Error("Keep the ZIP under 200 MB.");
+        const b64 = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.onerror = no; fr.readAsDataURL(f); });
+        const imp = await api("/api/setup/import", { zip: b64 });
+        setupImport = imp.profile || {};
+        posts = (imp.posts || []).map(x => x.text).concat(posts);
+        const p = setupImport;
+        text += [p.name && "Name: " + p.name, p.headline && "Headline: " + p.headline, p.about && "About: " + p.about, p.industry && "Industry: " + p.industry,
+                 p.location && "Location: " + p.location, p.positions && "Positions:\n- " + p.positions.join("\n- "), p.skills && "Skills: " + p.skills.join(", ")].filter(Boolean).join("\n") + "\n\n";
+        wizBusy(btn, false); wizBusy(btn, true, `Found ${imp.total_posts || posts.length} posts. Analyzing...`);
+      }
+      if (about) text += "Headline / About (pasted):\n" + about + "\n\n";
+      setupPosts = posts.slice(0, 60);
+      if (setupPosts.length) text += "PAST POSTS (newest first):\n\n" + setupPosts.slice(0, 30).join("\n\n---\n\n");
+      const r = await api("/api/setup/analyze", { text });
+      setupProfile = (r.result && typeof r.result === "object") ? r.result : {};
+      ["voice_guide", "stories", "genres"].forEach(k => { if (!Array.isArray(setupProfile[k])) setupProfile[k] = []; });
+      if (!setupProfile.name && setupImport?.name) setupProfile.name = setupImport.name;
+      showSetup();
+    } catch (e) { wizBusy(btn, false); wizMsg(e.message, true); }
+  };
+  if ($("#wiz-add-genre")) $("#wiz-add-genre").onclick = () => { $("#wiz-genres").insertAdjacentHTML("beforeend", `<div class="wiz-genre"><input type="text" class="g-name" placeholder="Topic name"><textarea class="g-desc" placeholder="What posts in this topic are about"></textarea><button class="link g-del" type="button">Remove</button></div>`); wireGenreDel(); };
+  wireGenreDel();
+  if ($("#wiz-redo")) $("#wiz-redo").onclick = () => { setupProfile = null; setupPosts = []; setupImport = null; showSetup(); };
+  if ($("#wiz-week")) $("#wiz-week").onclick = async () => { const btn = $("#wiz-week"); try { wizBusy(btn, true, "Starting..."); await api("/api/setup/done", {}); await api("/api/generate-week", {}); box.hidden = true; await load(); showTab("queue"); flash("Writing your first week. Watch the progress here."); } catch (e) { wizBusy(btn, false); wizMsg(e.message, true); } };
+  if ($("#wiz-open")) $("#wiz-open").onclick = async () => { try { await api("/api/setup/done", {}); box.hidden = true; await load(); showTab("queue"); } catch (e) { wizMsg(e.message, true); } };
+}
+function wireGenreDel() { $$(".g-del").forEach(b => b.onclick = () => b.closest(".wiz-genre").remove()); }
+function confirmSkipLinkedIn() {
+  if ($("#wiz-skipli")) return true;
+  wizMsg("LinkedIn is not connected yet, so posts can't go live. Click Continue again to connect it later from Settings.", true);
+  $("#wiz-msg").insertAdjacentHTML("beforeend", '<span id="wiz-skipli"></span>');
+  return false;
+}
+async function saveWizardProfile() {
+  const p = wizReadProfile();
+  if (!p.niche) throw Error("Please fill in what you post about (niche).");
+  await api("/api/setup/save-profile", {
+    profile: { name: p.name, handle: p.handle, niche: p.niche, audience: p.audience, about_me: p.about_me, language: p.language || "Simple, clear English", country: p.country, avoid: p.avoid },
+    genres: p.genres, pillar_counts: p.pillar_counts, voice_guide: p.voice_guide, stories: p.stories, posts: setupPosts });
+}
+async function saveWizardSchedule() {
+  const zone = $("#wiz-zone").value.trim();
+  const days = DAYS.filter(d => $(`[data-wday="${d}"]`).checked);
+  if (!days.length) throw Error("Pick at least one posting day.");
+  const times = Object.fromEntries(DAYS.map(d => [d, $(`[data-wtime="${d}"]`).value || "09:00"]));
+  const only = ($('input[name="wiz-appr"]:checked') || { value: "only" }).value === "only";  // nothing picked = safest choice
+  const mm = S.settings?.media_mix || { image: 3, text: 1, carousel: 1 };
+  await api("/api/settings", { timezone: zone, week: { post_days: days, post_times: times, generate_on: S.settings?.week?.generate_on || "Sat 18:00", catch_up_until: S.settings?.week?.catch_up_until || "21:30" },
+                               approval: { ask_me: true, auto_post_if_no_reply: !only, remind_hours_before: 3 } });
+  if ($("#wiz-auto").checked && !$("#wiz-auto").disabled) { try { await api("/api/install-automation", {}); } catch (e) { flash("Could not turn on start-with-computer: " + e.message, true); } }
+}
+$("#setup-again").onclick = () => { setupStep = 1; setupProfile = null; setupPosts = []; setupImport = null; showSetup(); };
+
+// ---------------------------------------------------------------- start
+let startTab = "queue"; try { startTab = localStorage.getItem("gw-tab") || "queue"; } catch (e) {}
+load().then(() => { if (!S?.setup?.done && !sessionStorage.getItem("gw-skip-setup")) showSetup(); else showTab(startTab); });
+setInterval(() => { if (!polling && !Object.keys(open).length && !editingIdea && !document.hidden && !isTyping()) load(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !polling && !Object.keys(open).length && !isTyping()) load(); });
+function isTyping() { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }
+</script>
+</body>
+</html>

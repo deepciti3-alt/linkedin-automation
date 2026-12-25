@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">LinkedIn Automation</title>
+  <desc id="d">Free open-source AI LinkedIn post generator and auto scheduler that writes in your own voice.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A66C2"/>
+      <stop offset="0.55" stop-color="#083E7A"/>
+      <stop offset="1" stop-color="#061B36"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.42" r="0.45">
+      <stop offset="0" stop-color="#5FB4FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#5FB4FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF3FD"/>
+    </linearGradient>
+    <filter id="sh" x="-40%" y="-60%" width="180%" height="260%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#00122B" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+  <g opacity="0.08" stroke="#FFFFFF">
+    <path d="M0 520 C 300 440, 520 600, 820 500 S 1180 420, 1280 470" fill="none" stroke-width="2"/>
+    <path d="M0 560 C 320 480, 560 640, 860 540 S 1200 460, 1280 510" fill="none" stroke-width="2"/>
+  </g>
+
+  <!-- left: text -->
+  <g font-family="'Poppins','Segoe UI','Helvetica Neue',Arial,sans-serif" fill="#FFFFFF">
+    <g transform="translate(80,150)">
+      <rect x="0" y="0" rx="18" ry="18" width="250" height="36" fill="#FFFFFF" fill-opacity="0.14"/>
+      <circle cx="22" cy="18" r="6" fill="#57E39B"/>
+      <text x="38" y="24" font-size="16" font-weight="600" letter-spacing="0.5">FREE · OPEN SOURCE · MIT</text>
+    </g>
+    <text x="80" y="262" font-size="76" font-weight="800" letter-spacing="-1.5">LinkedIn</text>
+    <text x="80" y="342" font-size="76" font-weight="800" letter-spacing="-1.5">Automation</text>
+    <text x="82" y="398" font-size="27" font-weight="500" fill-opacity="0.92">AI posts in your own voice.</text>
+    <text x="82" y="434" font-size="27" font-weight="500" fill-opacity="0.92">Images, carousels, auto-published.</text>
+    <g transform="translate(82,478)" font-size="17" font-weight="600">
+      <rect width="168" height="42" rx="21" fill="#FFFFFF"/>
+      <text x="84" y="27" text-anchor="middle" fill="#0A66C2">One-click setup</text>
+      <rect x="182" width="150" height="42" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+      <text x="257" y="27" text-anchor="middle">Gemini · Claude</text>
+      <rect x="346" width="150" height="42" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+      <text x="421" y="27" text-anchor="middle">Official API</text>
+    </g>
+  </g>
+
+  <!-- right: post card -->
+  <g transform="translate(720,110)" filter="url(#sh)">
+    <rect width="420" height="400" rx="26" fill="url(#card)"/>
+    <circle cx="52" cy="56" r="26" fill="#0A66C2"/>
+    <circle cx="52" cy="50" r="9" fill="#FFFFFF"/>
+    <path d="M36 72 a16 12 0 0 1 32 0" fill="#FFFFFF"/>
+    <rect x="92" y="40" width="150" height="13" rx="6.5" fill="#1D2B3A"/>
+    <rect x="92" y="62" width="104" height="10" rx="5" fill="#9AA9B8"/>
+    <rect x="34" y="104" width="352" height="12" rx="6" fill="#1D2B3A"/>
+    <rect x="34" y="128" width="300" height="12" rx="6" fill="#53667A"/>
+    <rect x="34" y="152" width="326" height="12" rx="6" fill="#53667A"/>
+    <rect x="34" y="186" width="352" height="148" rx="16" fill="#DCEBFB"/>
+    <!-- mini robot inside image -->
+    <g transform="translate(150,206)">
+      <rect x="20" y="0" width="80" height="62" rx="20" fill="#FFFFFF" stroke="#0A66C2" stroke-width="4"/>
+      <circle cx="45" cy="30" r="8" fill="#0A66C2"/>
+      <circle cx="75" cy="30" r="8" fill="#0A66C2"/>
+      <path d="M48 46 q12 9 24 0" stroke="#0A66C2" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <line x1="60" y1="0" x2="60" y2="-14" stroke="#0A66C2" stroke-width="4"/>
+      <circle cx="60" cy="-18" r="6" fill="#57E39B"/>
+      <rect x="28" y="68" width="64" height="40" rx="12" fill="#0A66C2"/>
+    </g>
+    <g transform="translate(34,356)" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="600" fill="#53667A">
+      <circle cx="9" cy="-5" r="9" fill="#0A66C2"/><circle cx="24" cy="-5" r="9" fill="#E8604C"/>
+      <text x="42" y="0">248 reactions · 37 comments</text>
+    </g>
+  </g>
+
+  <!-- floating chips -->
+  <g font-family="'Poppins','Segoe UI',Arial,sans-serif" font-size="16" font-weight="700">
+    <g transform="translate(640,92)" filter="url(#sh)">
+      <rect width="196" height="50" rx="25" fill="#FFFFFF"/>
+      <rect x="14" y="13" width="24" height="24" rx="6" fill="#0A66C2"/>
+      <rect x="14" y="13" width="24" height="7" rx="3" fill="#083E7A"/>
+      <text x="50" y="31" fill="#1D2B3A">Mon–Fri · 9:00</text>
+    </g>
+    <g transform="translate(1040,470)" filter="url(#sh)">
+      <rect width="196" height="50" rx="25" fill="#FFFFFF"/>
+      <circle cx="27" cy="25" r="12" fill="#57E39B"/>
+      <path d="M21 25 l4 4 l8 -9" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="31" fill="#1D2B3A">Auto-published</text>
+    </g>
+    <g transform="translate(1060,150)" filter="url(#sh)">
+      <rect width="160" height="50" rx="25" fill="#FFFFFF"/>
+      <path d="M26 13 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z" fill="#F5B731"/>
+      <text x="46" y="31" fill="#1D2B3A">Your voice</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+title: LinkedIn Automation
+description: Free open-source AI LinkedIn post generator and auto scheduler that writes in your own voice.
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - assets/banner.svg

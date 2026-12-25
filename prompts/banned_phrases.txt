@@ -1,0 +1,86 @@
+# Phrases that make a post sound AI-written or corporate. One per line, lowercase.
+# The quality check flags any post containing them and asks for a rewrite.
+delve
+game-changer
+game changer
+unlock the
+unleash
+revolutionize
+revolutionise
+ever-evolving
+landscape of
+in today's fast-paced
+in today's digital
+in the realm of
+harness the power
+the power of ai
+seamless
+seamlessly
+elevate your
+embark
+testament to
+tapestry
+synergy
+cutting-edge
+here's the thing
+let that sink in
+buckle up
+in conclusion
+i'm excited to announce
+i'm thrilled
+thrilled to share
+deep dive
+dive deep
+navigate the
+leverage the
+it's not just about
+not just a tool
+a must-have
+paradigm shift
+supercharge
+skyrocket
+agree?
+thoughts?
+# --- added 2026-12-21: more AI tells (owner wants zero AI-sounding language)
+moreover
+furthermore
+additionally,
+in essence
+it's important to note
+it is important to note
+it's worth noting
+crucial
+pivotal
+robust
+empower
+foster
+streamline
+transformative
+holistic
+myriad
+plethora
+navigating
+in this day and age
+at the end of the day
+let's be honest
+here's why
+the best part?
+the result?
+imagine this
+fun fact:
+spoiler:
+plot twist:
+the truth is
+but here's the kicker
+here's what i learned
+the lesson is simple
+key takeaway
+food for thought
+a testament
+ever-changing
+fast-paced world
+in the world of
+when it comes to
+whether you're
+level up
+next level
